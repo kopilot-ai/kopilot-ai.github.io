@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Reference — Kopilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⎈</text></svg>">
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav class="nav">
+  <a href="../" class="nav__logo">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#lg)" stroke-width="2.5"/><circle cx="16" cy="16" r="4" fill="url(#lg)"/><line x1="16" y1="2" x2="16" y2="10" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="22" x2="16" y2="30" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="16" x2="10" y2="16" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="22" y1="16" x2="30" y2="16" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
+    <span>Kopilot</span>
+  </a>
+  <div class="nav__links">
+    <a href="../#features" class="nav__link">Features</a>
+    <a href="./" class="nav__link nav__link--active">Docs</a>
+    <a href="https://github.com/kopilot-ai/kubedevaiops" target="_blank" class="nav__cta">GitHub</a>
+  </div>
+  <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+
+<div class="docs-layout">
+  <aside class="sidebar">
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Getting Started</div>
+      <a href="./" class="sidebar__link">Overview</a>
+      <a href="getting-started.html" class="sidebar__link">Quick Start</a>
+      <a href="architecture.html" class="sidebar__link">Architecture</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Reference</div>
+      <a href="skills.html" class="sidebar__link">Skills</a>
+      <a href="api-reference.html" class="sidebar__link">API Reference</a>
+      <a href="configuration.html" class="sidebar__link">Configuration</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Operations</div>
+      <a href="deployment.html" class="sidebar__link">Deployment</a>
+      <a href="security.html" class="sidebar__link">Security &amp; Safety</a>
+    </div>
+  </aside>
+
+  <main class="docs-content">
+    <h1>API Reference</h1>
+    <p class="lead">
+      Kopilot exposes a REST API via FastAPI. All endpoints are available on the configured
+      host and port (default <code>http://localhost:8080</code>). Interactive OpenAPI docs
+      are available at <code>/docs</code>.
+    </p>
+
+    <h2>Base URL</h2>
+    <div class="code-block">
+      <div class="code-block__header"><span>Default</span></div>
+      <pre>http://localhost:8080</pre>
+    </div>
+    <p>
+      Configure with <code>API_HOST</code> and <code>API_PORT</code> environment variables.
+    </p>
+
+    <!-- ───── Health ───── -->
+    <h2>GET /health</h2>
+    <p>
+      Returns system health information including loaded skills count, LLM provider, and version.
+    </p>
+    <h3>Response</h3>
+    <div class="code-block">
+      <div class="code-block__header">
+        <span>200 OK — application/json</span>
+        <button class="code-block__copy">Copy</button>
+      </div>
+      <pre>{
+  <span class="token-property">"status"</span>: <span class="token-string">"healthy"</span>,
+  <span class="token-property">"version"</span>: <span class="token-string">"0.1.0"</span>,
+  <span class="token-property">"llm_provider"</span>: <span class="token-string">"openai"</span>,
+  <span class="token-property">"skills_loaded"</span>: <span class="token-number">6</span>
+}</pre>
+    </div>
+    <h3>Example</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>bash</span><button class="code-block__copy">Copy</button></div>
+      <pre>curl http://localhost:8080/health</pre>
+    </div>
+
+    <!-- ───── Readiness ───── -->
+    <h2>GET /readyz</h2>
+    <p>
+      Kubernetes readiness probe endpoint. Returns a simple ready status.
+    </p>
+    <h3>Response</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>200 OK</span></div>
+      <pre>{
+  <span class="token-property">"ready"</span>: <span class="token-keyword">true</span>
+}</pre>
+    </div>
+
+    <!-- ───── Skills ───── -->
+    <h2>GET /skills</h2>
+    <p>
+      Lists all loaded and enabled skills with their metadata.
+    </p>
+    <h3>Response</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>200 OK — application/json</span><button class="code-block__copy">Copy</button></div>
+      <pre>[
+  {
+    <span class="token-property">"name"</span>: <span class="token-string">"troubleshooting"</span>,
+    <span class="token-property">"display_name"</span>: <span class="token-string">"Troubleshooting"</span>,
+    <span class="token-property">"description"</span>: <span class="token-string">"Incident triage for pod crashes, scheduling, nodes, storage"</span>,
+    <span class="token-property">"category"</span>: <span class="token-string">"incident_response"</span>
+  },
+  {
+    <span class="token-property">"name"</span>: <span class="token-string">"security"</span>,
+    <span class="token-property">"display_name"</span>: <span class="token-string">"Security"</span>,
+    <span class="token-property">"description"</span>: <span class="token-string">"RBAC, pod security, NetworkPolicy, CIS benchmarks"</span>,
+    <span class="token-property">"category"</span>: <span class="token-string">"security"</span>
+  }
+  <span class="token-comment">// ... more skills</span>
+]</pre>
+    </div>
+
+    <!-- ───── Tasks ───── -->
+    <h2>POST /tasks</h2>
+    <p>
+      Submit a new task for the AI agent to process. This is the primary endpoint for
+      interacting with Kopilot programmatically.
+    </p>
+    <h3>Request Body</h3>
+    <table>
+      <thead>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>prompt</code></td><td>string</td><td>Yes</td><td>The natural language task to execute</td></tr>
+        <tr><td><code>namespace</code></td><td>string</td><td>No</td><td>Target Kubernetes namespace (defaults to configured default)</td></tr>
+        <tr><td><code>user</code></td><td>string</td><td>No</td><td>Identifier for the requesting user (for audit logging)</td></tr>
+        <tr><td><code>reflect</code></td><td>boolean</td><td>No</td><td>Enable reflection for quality scoring and optional retry (default: false)</td></tr>
+        <tr><td><code>metadata</code></td><td>object</td><td>No</td><td>Arbitrary key-value metadata attached to the task</td></tr>
+      </tbody>
+    </table>
+    <h3>Example Request</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>bash</span><button class="code-block__copy">Copy</button></div>
+      <pre>curl -X POST http://localhost:8080/tasks \
+  -H "Content-Type: application/json" \
+  -d '{
+    "prompt": "Check the health of all deployments in production",
+    "namespace": "production",
+    "reflect": true,
+    "user": "on-call-engineer",
+    "metadata": {"source": "pagerduty", "incident_id": "INC-1234"}
+  }'</pre>
+    </div>
+    <h3>Response</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>200 OK — application/json</span><button class="code-block__copy">Copy</button></div>
+      <pre>{
+  <span class="token-property">"task_id"</span>: <span class="token-string">"a1b2c3d4-e5f6-7890-abcd-ef1234567890"</span>,
+  <span class="token-property">"status"</span>: <span class="token-string">"completed"</span>,
+  <span class="token-property">"result"</span>: <span class="token-string">"All 12 deployments in the production namespace are healthy...\n\nDeployment Status:\n- payment-api: 3/3 replicas ready\n- checkout-service: 2/2 replicas ready\n..."</span>,
+  <span class="token-property">"prompt"</span>: <span class="token-string">"Check the health of all deployments in production"</span>,
+  <span class="token-property">"namespace"</span>: <span class="token-string">"production"</span>,
+  <span class="token-property">"duration_seconds"</span>: <span class="token-number">8.42</span>
+}</pre>
+    </div>
+
+    <div class="callout callout--info">
+      <div class="callout__title">Concurrent task limit</div>
+      <p>
+        The API enforces a concurrent task limit (configurable via <code>SAFETY_MAX_CONCURRENT_TASKS</code>).
+        If the limit is reached, subsequent requests will receive a <code>429 Too Many Requests</code> response.
+      </p>
+    </div>
+
+    <!-- ───── Task History ───── -->
+    <h2>GET /tasks/history</h2>
+    <p>
+      Returns a list of recently executed tasks with truncated prompts and results.
+    </p>
+    <h3>Query Parameters</h3>
+    <table>
+      <thead>
+        <tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>limit</code></td><td>integer</td><td>20</td><td>Maximum number of tasks to return</td></tr>
+      </tbody>
+    </table>
+    <h3>Example</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>bash</span><button class="code-block__copy">Copy</button></div>
+      <pre>curl "http://localhost:8080/tasks/history?limit=5"</pre>
+    </div>
+    <h3>Response</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>200 OK — application/json</span></div>
+      <pre>[
+  {
+    <span class="token-property">"task_id"</span>: <span class="token-string">"a1b2c3d4-..."</span>,
+    <span class="token-property">"prompt"</span>: <span class="token-string">"Check the health of all deployments..."</span>,
+    <span class="token-property">"status"</span>: <span class="token-string">"completed"</span>,
+    <span class="token-property">"created_at"</span>: <span class="token-string">"2025-01-15T10:30:00Z"</span>,
+    <span class="token-property">"duration_seconds"</span>: <span class="token-number">8.42</span>
+  }
+]</pre>
+    </div>
+
+    <!-- ───── Webhook ───── -->
+    <h2>POST /webhook</h2>
+    <p>
+      Accepts webhook payloads from monitoring and alerting systems (e.g., Alertmanager,
+      PagerDuty, Grafana). Extracts the prompt from the payload and creates a task.
+    </p>
+    <h3>Request Body</h3>
+    <table>
+      <thead>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>source</code></td><td>string</td><td>Yes</td><td>Identifier for the alerting system (e.g., "alertmanager")</td></tr>
+        <tr><td><code>payload</code></td><td>object</td><td>Yes</td><td>Alert payload containing <code>prompt</code> or <code>description</code></td></tr>
+      </tbody>
+    </table>
+    <h3>Example — Alertmanager</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>bash</span><button class="code-block__copy">Copy</button></div>
+      <pre>curl -X POST http://localhost:8080/webhook \
+  -H "Content-Type: application/json" \
+  -d '{
+    "source": "alertmanager",
+    "payload": {
+      "description": "High memory usage detected on payment-api pods",
+      "labels": {"namespace": "production", "severity": "critical"}
+    }
+  }'</pre>
+    </div>
+
+    <!-- ───── Metrics ───── -->
+    <h2>GET /metrics</h2>
+    <p>
+      Prometheus-format metrics endpoint. Returns counters, gauges, and histograms
+      tracked by the executor middleware.
+    </p>
+    <h3>Example Response</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>prometheus</span></div>
+      <pre><span class="token-comment"># HELP kopilot_commands_total Total commands executed</span>
+<span class="token-comment"># TYPE kopilot_commands_total counter</span>
+kopilot_commands_total{tool="run_kubectl"} 142
+kopilot_commands_total{tool="run_helm"} 23
+kopilot_commands_total{tool="run_shell"} 8
+
+<span class="token-comment"># HELP kopilot_commands_blocked Commands blocked by safety</span>
+<span class="token-comment"># TYPE kopilot_commands_blocked counter</span>
+kopilot_commands_blocked{reason="protected_namespace"} 3
+kopilot_commands_blocked{reason="blocked_pattern"} 1
+
+<span class="token-comment"># HELP kopilot_active_tasks Currently running tasks</span>
+<span class="token-comment"># TYPE kopilot_active_tasks gauge</span>
+kopilot_active_tasks 1</pre>
+    </div>
+
+    <h2>CLI Commands</h2>
+    <p>
+      In addition to the HTTP API, Kopilot provides a CLI for starting services and one-shot tasks.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Command</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>kopilot serve</code></td><td>Start everything: API + operator + event watcher + Slack</td></tr>
+        <tr><td><code>kopilot api</code></td><td>Start the REST API only</td></tr>
+        <tr><td><code>kopilot operator</code></td><td>Start the Kopf operator only</td></tr>
+        <tr><td><code>kopilot ask "prompt"</code></td><td>One-shot task — run and print the result</td></tr>
+      </tbody>
+    </table>
+
+    <h3>CLI Options</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>bash</span><button class="code-block__copy">Copy</button></div>
+      <pre><span class="token-comment"># Serve with custom host and port</span>
+kopilot serve --host 0.0.0.0 --port 9090
+
+<span class="token-comment"># One-shot ask</span>
+kopilot ask "List all failing pods across namespaces"
+
+<span class="token-comment"># API only mode</span>
+kopilot api --host 127.0.0.1 --port 8080</pre>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

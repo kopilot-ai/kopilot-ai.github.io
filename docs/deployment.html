@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deployment — Kopilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⎈</text></svg>">
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav class="nav">
+  <a href="../" class="nav__logo">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#lg)" stroke-width="2.5"/><circle cx="16" cy="16" r="4" fill="url(#lg)"/><line x1="16" y1="2" x2="16" y2="10" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="22" x2="16" y2="30" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="16" x2="10" y2="16" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="22" y1="16" x2="30" y2="16" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
+    <span>Kopilot</span>
+  </a>
+  <div class="nav__links">
+    <a href="../#features" class="nav__link">Features</a>
+    <a href="./" class="nav__link nav__link--active">Docs</a>
+    <a href="https://github.com/kopilot-ai/kubedevaiops" target="_blank" class="nav__cta">GitHub</a>
+  </div>
+  <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+
+<div class="docs-layout">
+  <aside class="sidebar">
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Getting Started</div>
+      <a href="./" class="sidebar__link">Overview</a>
+      <a href="getting-started.html" class="sidebar__link">Quick Start</a>
+      <a href="architecture.html" class="sidebar__link">Architecture</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Reference</div>
+      <a href="skills.html" class="sidebar__link">Skills</a>
+      <a href="api-reference.html" class="sidebar__link">API Reference</a>
+      <a href="configuration.html" class="sidebar__link">Configuration</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Operations</div>
+      <a href="deployment.html" class="sidebar__link">Deployment</a>
+      <a href="security.html" class="sidebar__link">Security &amp; Safety</a>
+    </div>
+  </aside>
+
+  <main class="docs-content">
+    <h1>Deployment</h1>
+    <p class="lead">
+      Deploy Kopilot to your Kubernetes cluster using Helm (recommended), the quickstart YAML,
+      or Docker for standalone usage.
+    </p>
+
+    <h2>Helm Chart (Recommended)</h2>
+    <p>
+      The Helm chart is the recommended deployment method for production. It creates all
+      necessary resources including the Deployment, Service, RBAC, ConfigMap, Secrets, and CRDs.
+    </p>
+
+    <h3>Install</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>bash</span><button class="code-block__copy">Copy</button></div>
+      <pre><span class="token-comment"># Add the Kopilot Helm repository</span>
+helm repo add kopilot https://kopilot-ai.github.io/kubedevaiops
+helm repo update
+
+<span class="token-comment"># Install with default values</span>
+helm install kopilot kopilot/kubedevaiops \
+  --namespace kopilot-system \
+  --create-namespace
+
+<span class="token-comment"># Install with custom values</span>
+helm install kopilot kopilot/kubedevaiops \
+  --namespace kopilot-system \
+  --create-namespace \
+  -f my-values.yaml</pre>
+    </div>
+
+    <h3>Key values.yaml Options</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>values.yaml</span><button class="code-block__copy">Copy</button></div>
+      <pre><span class="token-comment"># Container image</span>
+<span class="token-property">image</span>:
+  <span class="token-property">repository</span>: <span class="token-string">ghcr.io/kopilot-ai/kubedevaiops</span>
+  <span class="token-property">tag</span>: <span class="token-string">latest</span>
+  <span class="token-property">pullPolicy</span>: <span class="token-string">IfNotPresent</span>
+
+<span class="token-comment"># LLM configuration</span>
+<span class="token-property">config</span>:
+  <span class="token-property">llmProvider</span>: <span class="token-string">openai</span>
+  <span class="token-property">openaiModel</span>: <span class="token-string">gpt-4o</span>
+
+<span class="token-comment"># Secrets (API keys)</span>
+<span class="token-property">secrets</span>:
+  <span class="token-property">openaiApiKey</span>: <span class="token-string">""</span>  <span class="token-comment"># Or use existingSecret</span>
+  <span class="token-property">existingSecret</span>: <span class="token-string">""</span>
+
+<span class="token-comment"># Service configuration</span>
+<span class="token-property">service</span>:
+  <span class="token-property">type</span>: <span class="token-string">ClusterIP</span>
+  <span class="token-property">port</span>: <span class="token-number">8080</span>
+
+<span class="token-comment"># Resource limits</span>
+<span class="token-property">resources</span>:
+  <span class="token-property">requests</span>:
+    <span class="token-property">cpu</span>: <span class="token-string">100m</span>
+    <span class="token-property">memory</span>: <span class="token-string">256Mi</span>
+  <span class="token-property">limits</span>:
+    <span class="token-property">cpu</span>: <span class="token-string">500m</span>
+    <span class="token-property">memory</span>: <span class="token-string">512Mi</span>
+
+<span class="token-comment"># Safety settings</span>
+<span class="token-property">safety</span>:
+  <span class="token-property">protectedNamespaces</span>:
+    - <span class="token-string">kube-system</span>
+    - <span class="token-string">kube-public</span>
+    - <span class="token-string">kube-node-lease</span>
+  <span class="token-property">maxConcurrentTasks</span>: <span class="token-number">5</span>
+
+<span class="token-comment"># Enable Slack integration</span>
+<span class="token-property">slack</span>:
+  <span class="token-property">enabled</span>: <span class="token-keyword">false</span>
+  <span class="token-property">botToken</span>: <span class="token-string">""</span>
+  <span class="token-property">appToken</span>: <span class="token-string">""</span></pre>
+    </div>
+
+    <h3>Upgrade</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>bash</span><button class="code-block__copy">Copy</button></div>
+      <pre>helm upgrade kopilot kopilot/kubedevaiops \
+  --namespace kopilot-system \
+  -f my-values.yaml</pre>
+    </div>
+
+    <h3>Uninstall</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>bash</span><button class="code-block__copy">Copy</button></div>
+      <pre>helm uninstall kopilot --namespace kopilot-system</pre>
+    </div>
+
+    <h2>Quickstart YAML</h2>
+    <p>
+      For a fast deployment without Helm, use the included quickstart manifest. It creates
+      a dedicated namespace, ServiceAccount, ClusterRoleBinding, ConfigMap, Deployment, and Service.
+    </p>
+    <div class="code-block">
+      <div class="code-block__header"><span>bash</span><button class="code-block__copy">Copy</button></div>
+      <pre><span class="token-comment"># Deploy the quickstart manifest</span>
+kubectl apply -f https://raw.githubusercontent.com/kopilot-ai/kubedevaiops/main/deploy/quickstart.yaml
+
+<span class="token-comment"># Set your LLM API key</span>
+kubectl set env deployment/kopilot \
+  -n kopilot-system \
+  OPENAI_API_KEY=sk-your-key LLM_PROVIDER=openai
+
+<span class="token-comment"># Verify the deployment</span>
+kubectl get pods -n kopilot-system
+kubectl logs -f deployment/kopilot -n kopilot-system</pre>
+    </div>
+
+    <div class="callout callout--warn">
+      <div class="callout__title">RBAC note</div>
+      <p>
+        The quickstart manifest grants <code>cluster-admin</code> to the Kopilot ServiceAccount.
+        For production, use a more restrictive ClusterRole that limits access to only the
+        namespaces and resources Kopilot needs. See <a href="security.html">Security &amp; Safety</a>.
+      </p>
+    </div>
+
+    <h2>Docker</h2>
+    <p>
+      Run Kopilot as a standalone Docker container with your local kubeconfig mounted:
+    </p>
+    <div class="code-block">
+      <div class="code-block__header"><span>bash</span><button class="code-block__copy">Copy</button></div>
+      <pre>docker run -d \
+  --name kopilot \
+  -p 8080:8080 \
+  -v ~/.kube/config:/home/kubedevaiops/.kube/config:ro \
+  -e LLM_PROVIDER=openai \
+  -e OPENAI_API_KEY=sk-your-key \
+  -e OPENAI_MODEL=gpt-4o \
+  -e LOG_LEVEL=INFO \
+  ghcr.io/kopilot-ai/kubedevaiops:latest</pre>
+    </div>
+
+    <h3>Docker Compose</h3>
+    <div class="code-block">
+      <div class="code-block__header"><span>docker-compose.yaml</span><button class="code-block__copy">Copy</button></div>
+      <pre><span class="token-property">version</span>: <span class="token-string">"3.8"</span>
+<span class="token-property">services</span>:
+  <span class="token-property">kopilot</span>:
+    <span class="token-property">image</span>: <span class="token-string">ghcr.io/kopilot-ai/kubedevaiops:latest</span>
+    <span class="token-property">ports</span>:
+      - <span class="token-string">"8080:8080"</span>
+    <span class="token-property">volumes</span>:
+      - <span class="token-string">~/.kube/config:/home/kubedevaiops/.kube/config:ro</span>
+    <span class="token-property">env_file</span>:
+      - <span class="token-string">.env</span>
+    <span class="token-property">restart</span>: <span class="token-string">unless-stopped</span>
+    <span class="token-property">healthcheck</span>:
+      <span class="token-property">test</span>: [<span class="token-string">"CMD"</span>, <span class="token-string">"curl"</span>, <span class="token-string">"-f"</span>, <span class="token-string">"http://localhost:8080/health"</span>]
+      <span class="token-property">interval</span>: <span class="token-string">30s</span>
+      <span class="token-property">timeout</span>: <span class="token-string">10s</span>
+      <span class="token-property">retries</span>: <span class="token-number">3</span></pre>
+    </div>
+
+    <h2>Custom Resource Definitions (CRDs)</h2>
+    <p>
+      The Helm chart automatically installs three CRDs. If deploying without Helm, install them manually:
+    </p>
+
+    <h3>AITask</h3>
+    <p>
+      The primary CRD for submitting tasks to Kopilot. The operator watches for new AITask resources,
+      processes them, and updates the status with results.
+    </p>
+    <div class="code-block">
+      <div class="code-block__header"><span>aitask.yaml</span><button class="code-block__copy">Copy</button></div>
+      <pre><span class="token-property">apiVersion</span>: <span class="token-string">kubedevaiops.io/v1alpha1</span>
+<span class="token-property">kind</span>: <span class="token-string">AITask</span>
+<span class="token-property">metadata</span>:
+  <span class="token-property">name</span>: <span class="token-string">diagnose-pod-crashes</span>
+  <span class="token-property">namespace</span>: <span class="token-string">production</span>
+<span class="token-property">spec</span>:
+  <span class="token-property">prompt</span>: <span class="token-string">"Investigate why pods are crashing in this namespace"</span>
+  <span class="token-property">namespace</span>: <span class="token-string">production</span></pre>
+    </div>
+
+    <h3>AISkill</h3>
+    <p>
+      Declares custom skills as Kubernetes resources (future: dynamic skill loading from CRDs).
+    </p>
+    <div class="code-block">
+      <div class="code-block__header"><span>aiskill.yaml</span><button class="code-block__copy">Copy</button></div>
+      <pre><span class="token-property">apiVersion</span>: <span class="token-string">kubedevaiops.io/v1alpha1</span>
+<span class="token-property">kind</span>: <span class="token-string">AISkill</span>
+<span class="token-property">metadata</span>:
+  <span class="token-property">name</span>: <span class="token-string">database-ops</span>
+<span class="token-property">spec</span>:
+  <span class="token-property">displayName</span>: <span class="token-string">"Database Operations"</span>
+  <span class="token-property">description</span>: <span class="token-string">"Manage database workloads on Kubernetes"</span>
+  <span class="token-property">category</span>: <span class="token-string">"data"</span></pre>
+    </div>
+
+    <h3>AIPolicy</h3>
+    <p>
+      Defines operational policies for the agent (future: policy enforcement in execution path).
+    </p>
+    <div class="code-block">
+      <div class="code-block__header"><span>aipolicy.yaml</span><button class="code-block__copy">Copy</button></div>
+      <pre><span class="token-property">apiVersion</span>: <span class="token-string">kubedevaiops.io/v1alpha1</span>
+<span class="token-property">kind</span>: <span class="token-string">AIPolicy</span>
+<span class="token-property">metadata</span>:
+  <span class="token-property">name</span>: <span class="token-string">production-safety</span>
+<span class="token-property">spec</span>:
+  <span class="token-property">description</span>: <span class="token-string">"Safety policy for production namespace"</span>
+  <span class="token-property">rules</span>:
+    - <span class="token-string">"Never delete resources in production without approval"</span>
+    - <span class="token-string">"Always check replicas before scaling down"</span></pre>
+    </div>
+
+    <h2>Production Considerations</h2>
+
+    <h3>RBAC</h3>
+    <p>
+      For production, replace the <code>cluster-admin</code> binding with a scoped ClusterRole:
+    </p>
+    <ul>
+      <li>Grant <strong>read access</strong> to all resource types Kopilot needs to inspect</li>
+      <li>Grant <strong>write access</strong> only to namespaces and resource types you explicitly trust Kopilot to modify</li>
+      <li>Use namespace-scoped RoleBindings where possible</li>
+    </ul>
+
+    <h3>Resource Limits</h3>
+    <p>
+      Set appropriate resource requests and limits. Kopilot's memory footprint depends on:
+    </p>
+    <ul>
+      <li>The LLM provider (local Ollama needs more; API-based providers are lightweight)</li>
+      <li>Concurrent task count</li>
+      <li>Size of command outputs being processed</li>
+    </ul>
+
+    <h3>High Availability</h3>
+    <p>
+      Kopilot currently uses in-memory state (MemorySaver for checkpoints, in-memory task history).
+      For HA deployments, consider:
+    </p>
+    <ul>
+      <li>Running a single replica with restart policy</li>
+      <li>Using external state stores (Redis, PostgreSQL) for future checkpointer backends</li>
+      <li>Configuring liveness and readiness probes (built into the Helm chart)</li>
+    </ul>
+
+    <h3>Monitoring</h3>
+    <p>
+      Configure Prometheus to scrape the <code>/metrics</code> endpoint. If using the Helm chart,
+      the Service includes a <code>metrics</code> port annotation for automatic discovery by
+      Prometheus Operator ServiceMonitors.
+    </p>
+  </main>
+</div>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
