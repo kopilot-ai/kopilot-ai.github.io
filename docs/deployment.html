@@ -21,7 +21,7 @@
   <div class="nav__links">
     <a href="../#features" class="nav__link">Features</a>
     <a href="./" class="nav__link nav__link--active">Docs</a>
-    <a href="https://github.com/kopilot-ai/kubedevaiops" target="_blank" class="nav__cta">GitHub</a>
+    <a href="https://github.com/kopilot-ai/kopilot" target="_blank" class="nav__cta">GitHub</a>
   </div>
   <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -66,7 +66,7 @@
     <div class="code-block">
       <div class="code-block__header"><span>bash</span><button class="code-block__copy">Copy</button></div>
       <pre><span class="token-comment"># Add the Kopilot Helm repository</span>
-helm repo add kopilot https://kopilot-ai.github.io/kubedevaiops
+helm repo add kopilot https://kopilot-ai.github.io/kopilot
 helm repo update
 
 <span class="token-comment"># Install with default values</span>
@@ -86,7 +86,7 @@ helm install kopilot kopilot/kubedevaiops \
       <div class="code-block__header"><span>values.yaml</span><button class="code-block__copy">Copy</button></div>
       <pre><span class="token-comment"># Container image</span>
 <span class="token-property">image</span>:
-  <span class="token-property">repository</span>: <span class="token-string">ghcr.io/kopilot-ai/kubedevaiops</span>
+  <span class="token-property">repository</span>: <span class="token-string">ghcr.io/kopilot-ai/kopilot</span>
   <span class="token-property">tag</span>: <span class="token-string">latest</span>
   <span class="token-property">pullPolicy</span>: <span class="token-string">IfNotPresent</span>
 
@@ -151,7 +151,7 @@ helm install kopilot kopilot/kubedevaiops \
     <div class="code-block">
       <div class="code-block__header"><span>bash</span><button class="code-block__copy">Copy</button></div>
       <pre><span class="token-comment"># Deploy the quickstart manifest</span>
-kubectl apply -f https://raw.githubusercontent.com/kopilot-ai/kubedevaiops/main/deploy/quickstart.yaml
+kubectl apply -f https://raw.githubusercontent.com/kopilot-ai/kopilot/main/deploy/quickstart.yaml
 
 <span class="token-comment"># Set your LLM API key</span>
 kubectl set env deployment/kopilot \
@@ -186,7 +186,7 @@ kubectl logs -f deployment/kopilot -n kopilot-system</pre>
   -e OPENAI_API_KEY=sk-your-key \
   -e OPENAI_MODEL=gpt-4o \
   -e LOG_LEVEL=INFO \
-  ghcr.io/kopilot-ai/kubedevaiops:latest</pre>
+  ghcr.io/kopilot-ai/kopilot:latest</pre>
     </div>
 
     <h3>Docker Compose</h3>
@@ -195,7 +195,7 @@ kubectl logs -f deployment/kopilot -n kopilot-system</pre>
       <pre><span class="token-property">version</span>: <span class="token-string">"3.8"</span>
 <span class="token-property">services</span>:
   <span class="token-property">kopilot</span>:
-    <span class="token-property">image</span>: <span class="token-string">ghcr.io/kopilot-ai/kubedevaiops:latest</span>
+    <span class="token-property">image</span>: <span class="token-string">ghcr.io/kopilot-ai/kopilot:latest</span>
     <span class="token-property">ports</span>:
       - <span class="token-string">"8080:8080"</span>
     <span class="token-property">volumes</span>:

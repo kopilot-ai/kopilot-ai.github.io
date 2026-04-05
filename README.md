@@ -1,6 +1,6 @@
 # kopilot-site
 
-Product website and documentation for [Kopilot](https://github.com/kopilot-ai/kubedevaiops) — the autonomous AI-powered Kubernetes DevOps agent.
+Product website and documentation for [Kopilot](https://github.com/kopilot-ai/kopilot) — the autonomous AI-powered Kubernetes DevOps agent.
 
 ## Structure
 

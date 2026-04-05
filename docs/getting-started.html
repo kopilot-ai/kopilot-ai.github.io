@@ -21,7 +21,7 @@
   <div class="nav__links">
     <a href="../#features" class="nav__link">Features</a>
     <a href="./" class="nav__link nav__link--active">Docs</a>
-    <a href="https://github.com/kopilot-ai/kubedevaiops" target="_blank" class="nav__cta">GitHub</a>
+    <a href="https://github.com/kopilot-ai/kopilot" target="_blank" class="nav__cta">GitHub</a>
   </div>
   <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -87,7 +87,7 @@
         <span>bash</span>
         <button class="code-block__copy">Copy</button>
       </div>
-      <pre>git clone https://github.com/kopilot-ai/kubedevaiops.git
+      <pre>git clone https://github.com/kopilot-ai/kopilot.git
 cd kopilot
 pip install -e ".[dev]"</pre>
     </div>
@@ -98,7 +98,7 @@ pip install -e ".[dev]"</pre>
         <span>bash</span>
         <button class="code-block__copy">Copy</button>
       </div>
-      <pre>docker pull ghcr.io/kopilot-ai/kubedevaiops:latest</pre>
+      <pre>docker pull ghcr.io/kopilot-ai/kopilot:latest</pre>
     </div>
 
     <h2>Step 2 — Configure Your LLM Provider</h2>
@@ -250,7 +250,7 @@ curl -X POST http://localhost:8080/tasks \
   -v ~/.kube/config:/home/kubedevaiops/.kube/config:ro \
   -e LLM_PROVIDER=openai \
   -e OPENAI_API_KEY=sk-... \
-  ghcr.io/kopilot-ai/kubedevaiops:latest</pre>
+  ghcr.io/kopilot-ai/kopilot:latest</pre>
     </div>
 
     <h2>What's Next?</h2>
