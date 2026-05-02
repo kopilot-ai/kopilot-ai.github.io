@@ -5,6 +5,69 @@
 (function () {
   'use strict';
 
+  const ANALYTICS = Object.assign(
+    {
+      enabled: false,
+      provider: 'plausible',
+      domain: '',
+      scriptUrl: '',
+      websiteId: '',
+      debug: false,
+    },
+    window.KOPILOT_ANALYTICS || {}
+  );
+
+  function bootAnalytics() {
+    if (!ANALYTICS.enabled) return;
+
+    if (ANALYTICS.provider === 'plausible' && ANALYTICS.domain && !window.plausible) {
+      const script = document.createElement('script');
+      script.defer = true;
+      script.src =
+        ANALYTICS.scriptUrl ||
+        'https://plausible.io/js/script.file-downloads.outbound-links.js';
+      script.dataset.domain = ANALYTICS.domain;
+      document.head.appendChild(script);
+      return;
+    }
+
+    if (
+      ANALYTICS.provider === 'umami' &&
+      ANALYTICS.websiteId &&
+      ANALYTICS.scriptUrl &&
+      !window.umami
+    ) {
+      const script = document.createElement('script');
+      script.defer = true;
+      script.src = ANALYTICS.scriptUrl;
+      script.dataset.websiteId = ANALYTICS.websiteId;
+      document.head.appendChild(script);
+    }
+  }
+
+  function track(eventName, props) {
+    const properties = props || {};
+
+    if (window.plausible) {
+      window.plausible(eventName, { props: properties });
+      return;
+    }
+
+    if (window.umami && typeof window.umami.track === 'function') {
+      window.umami.track(eventName, properties);
+      return;
+    }
+
+    if (window.posthog && typeof window.posthog.capture === 'function') {
+      window.posthog.capture(eventName, properties);
+      return;
+    }
+
+    if (ANALYTICS.debug) {
+      console.info('[kopilot analytics]', eventName, properties);
+    }
+  }
+
   /* --- Scroll Reveal (IntersectionObserver) --- */
   function initReveal() {
     const els = document.querySelectorAll('.reveal');
@@ -122,13 +185,35 @@
     });
   }
 
+  /* --- CTA tracking --- */
+  function initTracking() {
+    document.querySelectorAll('[data-track]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const props = {
+          path: window.location.pathname || '/',
+          href: el.getAttribute('href') || '',
+        };
+
+        Object.keys(el.dataset).forEach((key) => {
+          if (key !== 'track') {
+            props[key] = el.dataset[key];
+          }
+        });
+
+        track(el.dataset.track, props);
+      });
+    });
+  }
+
   /* --- Boot --- */
   document.addEventListener('DOMContentLoaded', () => {
+    bootAnalytics();
     initNav();
     initReveal();
     initTerminal();
     initCopy();
     initSidebar();
     initAnchors();
+    initTracking();
   });
 })();

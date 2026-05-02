@@ -53,6 +53,40 @@ For a custom domain, add a `CNAME` file with your domain name.
 - Design inspired by Linear, Vercel, and Raycast
 - Dark theme with purple/violet/cyan accent palette
 
+## Optional Analytics
+
+`assets/js/main.js` includes provider-optional CTA tracking. By default it is disabled.
+
+To enable it, define `window.KOPILOT_ANALYTICS` before the script runs. Example:
+
+```html
+<script>
+  window.KOPILOT_ANALYTICS = {
+    enabled: true,
+    provider: "plausible",
+    domain: "kopilot-ai.github.io",
+    debug: false
+  };
+</script>
+```
+
+Supported modes:
+
+- `plausible`: auto-loads the Plausible script when `domain` is set
+- `umami`: auto-loads when `scriptUrl` and `websiteId` are set
+- `posthog`: event capture works if your PostHog snippet is already present on the page
+
+Primary CTA events:
+
+- `cta_nav_github_star`
+- `cta_hero_cost_workflow`
+- `cta_hero_install`
+- `cta_proof_use_cases`
+- `cta_trust_security`
+- `cta_banner_design_partner`
+- `cta_design_partner_apply`
+- `cta_cost_use_cases_quick_start`
+
 ## License
 
 MIT

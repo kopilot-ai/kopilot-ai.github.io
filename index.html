@@ -4,17 +4,39 @@
   <script>document.documentElement.classList.remove('no-js')</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kopilot — AI Copilot for Kubernetes Operations</title>
-  <meta name="description" content="Autonomous AI-powered Kubernetes DevOps agent. Replace runbooks with natural language. Troubleshoot, secure, optimize, and operate your clusters with multi-agent intelligence.">
-  <meta property="og:title" content="Kopilot — AI Copilot for Kubernetes Operations">
-  <meta property="og:description" content="Autonomous AI-powered Kubernetes DevOps agent. Replace runbooks with natural language.">
+  <title>Kopilot | AI Kubernetes Cost Optimization With Approval Gates</title>
+  <meta name="description" content="Explain over-provisioned workloads, idle resources, and orphaned PVCs from one prompt. Self-hosted, audit-logged, and approval-gated for Kubernetes teams.">
+  <meta property="og:title" content="Kopilot | AI Kubernetes Cost Optimization With Approval Gates">
+  <meta property="og:description" content="Explain over-provisioned workloads, idle resources, and orphaned PVCs from one prompt. Self-hosted, audit-logged, and approval-gated.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kopilot-ai.github.io/">
+  <meta property="og:image" content="https://kopilot-ai.github.io/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kopilot | AI Kubernetes Cost Optimization With Approval Gates">
+  <meta name="twitter:description" content="Explain over-provisioned workloads, idle resources, and orphaned PVCs from one prompt. Self-hosted, audit-logged, and approval-gated.">
+  <meta name="twitter:image" content="https://kopilot-ai.github.io/assets/og-cover.svg">
+  <link rel="canonical" href="https://kopilot-ai.github.io/">
   <meta name="theme-color" content="#6366f1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⎈</text></svg>">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Kopilot",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Kubernetes",
+      "isAccessibleForFree": true,
+      "url": "https://kopilot-ai.github.io/",
+      "description": "Approval-gated AI Kubernetes operator for cost optimization, investigations, and safe next-step recommendations.",
+      "sameAs": [
+        "https://github.com/kopilot-ai/kopilot"
+      ]
+    }
+  </script>
 </head>
 <body>
 
@@ -35,12 +57,12 @@
     <span>Kopilot</span>
   </a>
   <div class="nav__links">
-    <a href="#features" class="nav__link">Features</a>
-    <a href="#how-it-works" class="nav__link">How It Works</a>
+    <a href="#proof" class="nav__link">Proof</a>
+    <a href="#trust" class="nav__link">Trust</a>
     <a href="#architecture" class="nav__link">Architecture</a>
-    <a href="#integrations" class="nav__link">Integrations</a>
+    <a href="design-partner.html" class="nav__link">Design Partner</a>
     <a href="docs/" class="nav__link">Docs</a>
-    <a href="https://github.com/kopilot-ai/kopilot" target="_blank" rel="noopener" class="nav__cta">
+    <a href="https://github.com/kopilot-ai/kopilot" target="_blank" rel="noopener" class="nav__cta" data-track="cta_nav_github_star" data-track-location="nav">
       <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       Star on GitHub
     </a>
@@ -57,28 +79,27 @@
 
   <div class="hero__badge reveal">
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="3" fill="#6366f1"/><circle cx="7" cy="7" r="6" stroke="#6366f1" stroke-width="1.5" opacity=".4"/></svg>
-    Open Source &nbsp;<span>·&nbsp; MIT Licensed</span>
+    Approval-Gated &nbsp;<span>·&nbsp; Self-Hosted &nbsp;·&nbsp; MIT Licensed</span>
   </div>
 
   <h1 class="hero__title reveal">
-    Your AI Copilot for<br>
-    <span class="gradient-text">Kubernetes Operations</span>
+    Explain Kubernetes cost waste<br>
+    <span class="gradient-text">before it becomes spend</span>
   </h1>
 
   <p class="hero__subtitle reveal">
-    Autonomous multi-agent system that understands your clusters.
-    Troubleshoot incidents, enforce security, optimize costs, and manage
-    infrastructure — all through natural language.
+    Ask Kopilot to find over-provisioned workloads, idle resources, and orphaned
+    PVCs. It investigates your cluster, shows the evidence, and recommends the
+    next safe action with approvals still under your control.
   </p>
 
   <div class="hero__actions reveal">
-    <a href="docs/getting-started.html" class="btn btn--primary">
-      Get Started
+    <a href="#proof" class="btn btn--primary" data-track="cta_hero_cost_workflow" data-track-location="hero">
+      See the Cost Workflow
       <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
     </a>
-    <a href="https://github.com/kopilot-ai/kopilot" target="_blank" class="btn btn--secondary">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-      View on GitHub
+    <a href="docs/getting-started.html" class="btn btn--secondary" data-track="cta_hero_install" data-track-location="hero">
+      Install Kopilot
     </a>
   </div>
 
@@ -91,21 +112,20 @@
       <span class="terminal__title">kopilot — bash</span>
     </div>
     <div class="terminal__body" data-lines='[
-      {"text":"$ kopilot ask \"Why are pods crashing in the payments namespace?\"","cls":"cmd","typeSpeed":28,"delay":600},
+      {"text":"$ kopilot ask \"Find over-provisioned workloads and orphaned PVCs in staging\"","cls":"cmd","typeSpeed":28,"delay":600},
       {"text":"","delay":300},
-      {"text":"🔍  Delegating to → troubleshooting","cls":"info","delay":400},
+      {"text":"🔍  Delegating to → cost_optimization","cls":"info","delay":400},
       {"text":"","delay":200},
-      {"text":"> kubectl get pods -n payments --field-selector=status.phase!=Running","cls":"dim","delay":300},
-      {"text":"NAME                          READY   STATUS             RESTARTS   AGE","cls":"dim","delay":120},
-      {"text":"payment-api-7d4f8-x2k9p       0/1     CrashLoopBackOff   12         2h","cls":"warn","delay":120},
-      {"text":"payment-worker-5c3-m8n2q      0/1     OOMKilled           8         2h","cls":"warn","delay":400},
+      {"text":"> kubectl top pods -n staging","cls":"dim","delay":300},
+      {"text":"checkout-worker     240m   310Mi   request: 2000m / 1Gi","cls":"warn","delay":220},
+      {"text":"reporting-job       18m    122Mi   request: 500m / 512Mi","cls":"warn","delay":400},
       {"text":"","delay":200},
-      {"text":"> kubectl logs payment-api-7d4f8-x2k9p --tail=20","cls":"dim","delay":300},
-      {"text":"java.lang.OutOfMemoryError: Java heap space","cls":"warn","delay":500},
+      {"text":"> kubectl get pvc -n staging","cls":"dim","delay":300},
+      {"text":"cache-archive-01   Pending   19d","cls":"warn","delay":500},
       {"text":"","delay":200},
-      {"text":"✅  Root Cause: Memory limits too low for current workload","cls":"success","delay":300},
-      {"text":"📋  Recommendation: Increase memory limits from 256Mi → 512Mi","cls":"success","delay":200},
-      {"text":"📋  Both payment-api and payment-worker are affected","cls":"success","delay":100}
+      {"text":"✅  Finding: checkout-worker is over-provisioned by ~8x on CPU","cls":"success","delay":300},
+      {"text":"📋  Recommendation: lower requests to 500m CPU and review 3 idle PVCs","cls":"success","delay":200},
+      {"text":"🛡️  Cleanup remains approval-gated","cls":"info","delay":100}
     ]'>
       <span class="terminal__cursor"></span>
     </div>
@@ -114,104 +134,91 @@
 
 <!-- ==================== STATS ==================== -->
 <section class="section" style="padding-top:40px;padding-bottom:40px;">
-  <div class="stats-row reveal">
-    <div class="stat">
-      <div class="stat__number">6</div>
-      <div class="stat__label">Built-in Skills</div>
-    </div>
-    <div class="stat">
-      <div class="stat__number">5+</div>
-      <div class="stat__label">LLM Providers</div>
-    </div>
-    <div class="stat">
-      <div class="stat__number">4</div>
-      <div class="stat__label">Input Channels</div>
-    </div>
-    <div class="stat">
-      <div class="stat__number">∞</div>
-      <div class="stat__label">Custom Skills</div>
-    </div>
+  <div class="integrations-grid reveal">
+    <div class="integration-badge">Approval-gated changes</div>
+    <div class="integration-badge">Protected namespaces</div>
+    <div class="integration-badge">Audit-logged investigations</div>
+    <div class="integration-badge">Self-hosted deployment</div>
+    <div class="integration-badge">YAML and CRD-defined skills</div>
   </div>
 </section>
 
-<!-- ==================== FEATURES ==================== -->
-<section class="section" id="features">
-  <div class="section__eyebrow reveal">Capabilities</div>
+<!-- ==================== PROOF ==================== -->
+<section class="section" id="proof">
+  <div class="section__eyebrow reveal">Proof</div>
   <h2 class="section__title reveal">
-    Six domains. <span class="gradient-text">One agent.</span>
+    Start with <span class="gradient-text">cost optimization</span>, not vague automation.
   </h2>
   <p class="section__subtitle reveal">
-    Kopilot ships with specialized sub-agents for every critical area
-    of Kubernetes operations — and you can add your own.
+    Kopilot earns trust by showing evidence first: requests versus usage, idle resources,
+    and orphaned storage before it recommends the next step.
   </p>
 
   <div class="features-grid">
-    <!-- Troubleshooting -->
     <div class="feature-card reveal reveal-delay-1">
-      <div class="feature-card__icon feature-card__icon--rose">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </div>
-      <h3 class="feature-card__title">Troubleshooting</h3>
-      <p class="feature-card__desc">
-        Structured incident triage for pod crashes, scheduling failures, node issues, and storage problems.
-        Follows a systematic diagnostic flow — events, logs, describe, resource limits — to find root causes fast.
-      </p>
-    </div>
-    <!-- Security -->
-    <div class="feature-card reveal reveal-delay-2">
-      <div class="feature-card__icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
-      <h3 class="feature-card__title">Security</h3>
-      <p class="feature-card__desc">
-        RBAC auditing, pod security standards, NetworkPolicy validation, secret hygiene, and CIS benchmark
-        alignment. Optionally leverages Trivy and kube-bench when available.
-      </p>
-    </div>
-    <!-- Networking -->
-    <div class="feature-card reveal reveal-delay-3">
-      <div class="feature-card__icon feature-card__icon--cyan">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-      </div>
-      <h3 class="feature-card__title">Networking</h3>
-      <p class="feature-card__desc">
-        Service and endpoint debugging, Ingress/TLS diagnostics, DNS and CoreDNS analysis,
-        NetworkPolicy review, connectivity probes, and service mesh awareness.
-      </p>
-    </div>
-    <!-- Monitoring -->
-    <div class="feature-card reveal reveal-delay-1">
-      <div class="feature-card__icon feature-card__icon--emerald">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      </div>
-      <h3 class="feature-card__title">Monitoring</h3>
-      <p class="feature-card__desc">
-        Resource utilization analysis via kubectl top, HPA/VPA/KEDA review, event correlation,
-        and integration with Prometheus and Grafana when available in the cluster.
-      </p>
-    </div>
-    <!-- Cost Optimization -->
-    <div class="feature-card reveal reveal-delay-2">
       <div class="feature-card__icon feature-card__icon--amber">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
       </div>
-      <h3 class="feature-card__title">Cost Optimization</h3>
+      <h3 class="feature-card__title">Rightsize Requests</h3>
       <p class="feature-card__desc">
-        Right-sizing recommendations, idle resource detection, orphaned PVC discovery,
-        node efficiency analysis — with a built-in rule to never delete without confirmation.
+        Compare live resource usage to deployment requests and spot workloads that are over-provisioned
+        enough to deserve review.
       </p>
     </div>
-    <!-- Administration -->
-    <div class="feature-card reveal reveal-delay-3">
-      <div class="feature-card__icon feature-card__icon--violet">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-card__icon feature-card__icon--emerald">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
       </div>
-      <h3 class="feature-card__title">Administration</h3>
+      <h3 class="feature-card__title">Find Idle Resources</h3>
       <p class="feature-card__desc">
-        Deployment management, rollouts, scaling, namespace operations, resource quotas,
-        ConfigMap/Secret management, and full Helm lifecycle control.
+        Surface workloads that look quiet enough to investigate before they continue burning cluster
+        budget and node capacity.
       </p>
     </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="feature-card__icon feature-card__icon--cyan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 21h14"/><path d="M7 21V7l5-4 5 4v14"/><path d="M9 10h6"/><path d="M9 14h6"/></svg>
+      </div>
+      <h3 class="feature-card__title">Review Orphaned Storage</h3>
+      <p class="feature-card__desc">
+        Show old PVCs and related objects that are no longer attached to useful workloads so cleanup
+        starts from evidence, not guesswork.
+      </p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-card__icon feature-card__icon--violet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/><path d="M9.5 12.5l1.5 1.5 3.5-3.5"/></svg>
+      </div>
+      <h3 class="feature-card__title">Keep Cleanup Approval-Gated</h3>
+      <p class="feature-card__desc">
+        Recommendations can move fast. Deletions and other destructive follow-up actions still stop
+        behind explicit approval rails.
+      </p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-card__icon feature-card__icon--rose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19h16"/><path d="M6 16V8"/><path d="M10 16V5"/><path d="M14 16v-3"/><path d="M18 16V10"/></svg>
+      </div>
+      <h3 class="feature-card__title">Explain The Why</h3>
+      <p class="feature-card__desc">
+        The useful output is not just a number. Kopilot turns cluster evidence into operator-readable
+        reasoning and next-step recommendations.
+      </p>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="feature-card__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20"/><path d="M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+      </div>
+      <h3 class="feature-card__title">Expand Beyond Cost When Ready</h3>
+      <p class="feature-card__desc">
+        The same supervisor and skills model extends into incident response, security, and custom
+        workflows once the trust funnel is earned.
+      </p>
+    </div>
+  </div>
+
+  <div class="hero__actions reveal" style="margin-top:32px;">
+    <a href="docs/cost-optimization.html" class="btn btn--secondary" data-track="cta_proof_use_cases" data-track-location="proof">Read the proof-backed use cases</a>
   </div>
 </section>
 
@@ -219,34 +226,86 @@
 <section class="section" id="how-it-works">
   <div class="section__eyebrow reveal">Workflow</div>
   <h2 class="section__title reveal">
-    From question to <span class="gradient-text">resolution</span>
+    From cost question to <span class="gradient-text">safe recommendation</span>
   </h2>
   <p class="section__subtitle reveal">
-    Three steps. No scripts. No dashboards to triage manually.
-    Just ask — Kopilot handles the rest.
+    Three steps. Evidence first. Recommendations second. Destructive follow-up only with approval.
   </p>
 
   <div class="steps">
     <div class="step reveal reveal-delay-1">
-      <h3 class="step__title">Ask in Natural Language</h3>
+      <h3 class="step__title">Ask For Waste Signals</h3>
       <p class="step__desc">
-        Send a prompt through the CLI, REST API, Slack, webhook, or an <code>AITask</code> custom resource.
-        Kopilot accepts plain English — "Why is the checkout service returning 503s?" — no query syntax to learn.
+        Send a cost-focused prompt through the CLI, REST API, Slack, webhook, or an
+        <code>AITask</code> custom resource. No query language or dashboard spelunking required.
       </p>
     </div>
     <div class="step reveal reveal-delay-2">
-      <h3 class="step__title">Supervisor Routes & Reasons</h3>
+      <h3 class="step__title">Inspect Live Cluster Evidence</h3>
       <p class="step__desc">
-        The supervisor agent analyzes your prompt and delegates to the right domain sub-agent.
-        Each sub-agent brings specialized prompts, tooling references, and diagnostic playbooks for its domain.
+        The supervisor routes to the cost-optimization skill, which compares usage, requests,
+        and object state before it concludes that something is truly wasteful.
       </p>
     </div>
     <div class="step reveal reveal-delay-3">
-      <h3 class="step__title">Execute with Safety Rails</h3>
+      <h3 class="step__title">Review The Recommended Next Step</h3>
       <p class="step__desc">
-        Sub-agents run <code>kubectl</code>, <code>helm</code>, and shell commands through a safety-first executor.
-        Destructive actions require approval. Protected namespaces are enforced. Every command is audit-logged.
+        Kopilot returns the evidence, the reasoning, and the safest follow-up action. Cleanup and
+        other destructive operations remain approval-gated and audit-logged.
       </p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TRUST ==================== -->
+<section class="section" id="trust">
+  <div class="section__eyebrow reveal">Trust</div>
+  <h2 class="section__title reveal">
+    Safe by architecture, <span class="gradient-text">not by marketing copy</span>
+  </h2>
+  <p class="section__subtitle reveal">
+    Kopilot is designed for operators who want read-first investigations, explicit approvals,
+    and a clear record of what the agent did.
+  </p>
+
+  <div class="features-grid">
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-card__icon feature-card__icon--violet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>
+      </div>
+      <h3 class="feature-card__title">Approval Gates</h3>
+      <p class="feature-card__desc">
+        Deletes, drains, and other risky changes are blocked until a human explicitly approves them.
+      </p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-card__icon feature-card__icon--emerald">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18"/><path d="M12 3v18"/><circle cx="12" cy="12" r="9"/></svg>
+      </div>
+      <h3 class="feature-card__title">Protected Namespaces</h3>
+      <p class="feature-card__desc">
+        Safety policies enforce cluster boundaries so sensitive namespaces are not treated like a sandbox.
+      </p>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="feature-card__icon feature-card__icon--cyan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19h16"/><path d="M7 16V8"/><path d="M12 16V5"/><path d="M17 16v-6"/></svg>
+      </div>
+      <h3 class="feature-card__title">Audit Logs</h3>
+      <p class="feature-card__desc">
+        Every investigation and command path is auditable, which makes review and rollback decisions practical.
+      </p>
+    </div>
+  </div>
+
+  <div class="cta-banner reveal" style="margin-top:56px;">
+    <h3 class="cta-banner__title">Need the detailed guardrails?</h3>
+    <p class="cta-banner__desc">
+      Read the full safety model, approval flow, and cluster-access assumptions before you deploy.
+    </p>
+    <div class="cta-banner__actions">
+      <a href="docs/security.html" class="btn btn--primary" data-track="cta_trust_security" data-track-location="trust">Read Security &amp; Safety</a>
+      <a href="docs/getting-started.html" class="btn btn--secondary" data-track="cta_trust_install" data-track-location="trust">Review the install path</a>
     </div>
   </div>
 </section>
@@ -255,11 +314,11 @@
 <section class="section" id="architecture">
   <div class="section__eyebrow reveal">Architecture</div>
   <h2 class="section__title reveal">
-    Multi-agent system, <span class="gradient-text">built for ops</span>
+    Multi-agent system, <span class="gradient-text">built to earn trust</span>
   </h2>
   <p class="section__subtitle reveal">
-    A supervisor orchestrates specialized sub-agents, each running through a shared executor
-    with safety guardrails, rate limiting, and structured audit logging.
+    Cost optimization is the first public wedge, but the architecture is broader: a supervisor,
+    specialized skills, and a shared executor with approvals, rate limits, and audit logging.
   </p>
 
   <div class="arch-diagram reveal">
@@ -370,15 +429,16 @@
 
 <!-- ==================== INTEGRATIONS ==================== -->
 <section class="section" id="integrations" style="text-align:center;">
-  <div class="section__eyebrow reveal">Integrations</div>
+  <div class="section__eyebrow reveal">Agent Ecosystem</div>
   <h2 class="section__title reveal" style="margin:0 auto;">
-    Works with your <span class="gradient-text">LLM of choice</span>
+    Useful today, <span class="gradient-text">interoperable tomorrow</span>
   </h2>
   <p class="section__subtitle reveal" style="margin:16px auto 0;">
-    Bring your own model — Kopilot supports five LLM providers out of the box,
-    with a pluggable architecture for adding more.
+    Kopilot already supports pluggable skills, multiple LLM providers, and several input surfaces.
+    MCP tooling is available now, and the broader agent-to-agent layer is being kept intentionally scoped.
   </p>
 
+  <p class="section__subtitle reveal" style="margin:28px auto 0;font-size:0.95rem;">Available today</p>
   <div class="integrations-grid reveal">
     <div class="integration-badge">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.282 9.821a5.985 5.985 0 00-.516-4.91 6.046 6.046 0 00-6.51-2.9A6.065 6.065 0 0011.5.5a6.074 6.074 0 00-5.753 4.148 5.972 5.972 0 00-4 2.892 6.06 6.06 0 00.749 7.11 5.985 5.985 0 00.516 4.911 6.046 6.046 0 006.51 2.9A6.065 6.065 0 0013.5 23.5a6.074 6.074 0 005.753-4.148 5.972 5.972 0 004-2.892 6.06 6.06 0 00-.749-7.11z"/></svg>
@@ -404,6 +464,14 @@
 
   <div class="integrations-grid reveal" style="margin-top:16px;">
     <div class="integration-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+      YAML Skills
+    </div>
+    <div class="integration-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16"/><path d="M7 16V8"/><path d="M12 16V5"/><path d="M17 16v-6"/></svg>
+      AISkill CRDs
+    </div>
+    <div class="integration-badge">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
       FastAPI
     </div>
@@ -416,17 +484,29 @@
       Webhooks
     </div>
     <div class="integration-badge">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      Helm
-    </div>
-    <div class="integration-badge">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
       Prometheus
     </div>
     <div class="integration-badge">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
-      Kopf Operator
+      MCP Server
     </div>
+    <div class="integration-badge">
+      Portable Skill Manifests
+    </div>
+    <div class="integration-badge">
+      Agent Discovery Manifest
+    </div>
+  </div>
+
+  <p class="section__subtitle reveal" style="margin:28px auto 0;font-size:0.95rem;">Planned next</p>
+  <div class="integrations-grid reveal" style="margin-top:16px;">
+    <div class="integration-badge">Cluster-backed AISkill manifests</div>
+    <div class="integration-badge">Richer agent-to-agent protocol support</div>
+    <div class="integration-badge">Deeper A2A / ACP-era coordination</div>
+  </div>
+
+  <div class="hero__actions reveal" style="margin-top:32px;">
+    <a href="docs/agent-interoperability.html" class="btn btn--secondary" data-track="cta_agent_interop_docs" data-track-location="agent_ecosystem">Read the interop guide</a>
   </div>
 </section>
 
@@ -434,17 +514,17 @@
 <section class="section">
   <div class="cta-banner reveal">
     <div class="glow-orb glow-orb--primary" style="width:500px;height:500px;top:-150px;opacity:.15;"></div>
-    <h2 class="cta-banner__title">Ready to put your clusters on <span class="gradient-text">autopilot</span>?</h2>
+    <h2 class="cta-banner__title">Want a <span class="gradient-text">design partner</span>, not generic hype?</h2>
     <p class="cta-banner__desc">
-      Kopilot is open source and MIT licensed. Deploy it in minutes with Helm or Docker,
-      connect your preferred LLM, and start asking.
+      Start with the open-source install path, then tell us what cost, safety, or agent-workflow
+      problem you want Kopilot to solve next.
     </p>
     <div class="cta-banner__actions">
-      <a href="docs/getting-started.html" class="btn btn--primary">
-        Read the Docs
+      <a href="design-partner.html" class="btn btn--primary" data-track="cta_banner_design_partner" data-track-location="bottom_cta">
+        Become a Design Partner
         <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
       </a>
-      <a href="docs/deployment.html" class="btn btn--secondary">Deploy with Helm</a>
+      <a href="docs/getting-started.html" class="btn btn--secondary" data-track="cta_banner_install" data-track-location="bottom_cta">Install Kopilot</a>
     </div>
   </div>
 </section>
@@ -466,15 +546,16 @@
         <span>Kopilot</span>
       </a>
       <p class="footer__brand-desc">
-        Autonomous AI-powered Kubernetes DevOps agent.
-        Open source, MIT licensed.
+        Approval-gated AI workflows for Kubernetes teams.
+        Open source and self-hosted by default.
       </p>
     </div>
     <div>
       <h4 class="footer__heading">Product</h4>
-      <a href="#features" class="footer__link">Features</a>
+      <a href="#proof" class="footer__link">Proof</a>
+      <a href="#trust" class="footer__link">Trust</a>
       <a href="#architecture" class="footer__link">Architecture</a>
-      <a href="#integrations" class="footer__link">Integrations</a>
+      <a href="#integrations" class="footer__link">Agent Ecosystem</a>
       <a href="docs/getting-started.html" class="footer__link">Getting Started</a>
     </div>
     <div>
@@ -488,7 +569,7 @@
       <h4 class="footer__heading">Community</h4>
       <a href="https://github.com/kopilot-ai/kopilot" target="_blank" class="footer__link">GitHub</a>
       <a href="https://github.com/kopilot-ai/kopilot/issues" target="_blank" class="footer__link">Issues</a>
-      <a href="https://github.com/kopilot-ai/kopilot/discussions" target="_blank" class="footer__link">Discussions</a>
+      <a href="design-partner.html" class="footer__link" data-track="cta_footer_design_partner" data-track-location="footer">Design Partner Program</a>
       <a href="https://github.com/kopilot-ai/kopilot/blob/main/LICENSE" target="_blank" class="footer__link">License (MIT)</a>
     </div>
   </div>
