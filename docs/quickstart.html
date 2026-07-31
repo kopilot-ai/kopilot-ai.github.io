@@ -10,61 +10,52 @@
   <meta property="og:description" content="Install Kopilot from source, configure an LLM provider, run a first task, and try the human approval workflow.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kopilot-ai.github.io/docs/quickstart.html">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e6e4f'/%3E%3Cpath d='M10 7v18M22 8l-8.5 8L22 24' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='10.5' fill='%23175C43'/%3E%3Ccircle cx='24' cy='24' r='15.6' stroke='%23FAF8F1' stroke-width='2' stroke-dasharray='85.02 13' stroke-dashoffset='-77.02' stroke-linecap='round'/%3E%3Cg stroke='%23FAF8F1' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18.4 15.4v17.6'/%3E%3Cpath d='M34.1 14.4 21.3 24.2'/%3E%3Cpath d='M21.3 24.2 31.9 33'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="/assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <nav class="nav" aria-label="Main">
+  <nav class="nav wrap" aria-label="Main">
     <a class="brand" href="/">
-      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#0e6e4f"/><path d="M10 7v18M22 8l-8.5 8L22 24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none"><circle cx="24" cy="24" r="18.8" stroke="currentColor" stroke-width="2.35" stroke-dasharray="102.62 15.5" stroke-dashoffset="-93.64" stroke-linecap="round"/><g stroke="currentColor" stroke-width="4.15" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 13.2v21.6"/><path d="M35.6 11.9 20 24.2"/><path d="M20 24.2 32.9 35"/></g></svg>
       <span>Kopilot</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
     <div class="nav-links" id="nav-menu">
       <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/docs/security.html">Safety model</a>
       <a href="/design-partner.html">Design partner</a>
-      <a href="https://github.com/kopilot-ai/kopilot">GitHub</a>
+      <a class="nav-cta" href="https://github.com/kopilot-ai/kopilot">GitHub</a>
     </div>
   </nav>
 </header>
 
-<div class="docs">
-  <aside class="sidebar" aria-label="Documentation">
-    <div class="sidebar-group">
-      <h2>Start</h2>
-      <ul>
-        <li><a href="/docs/">Overview</a></li>
-        <li><a href="/docs/quickstart.html" aria-current="page">Quickstart</a></li>
-      </ul>
-    </div>
-    <div class="sidebar-group">
-      <h2>Core</h2>
-      <ul>
-        <li><a href="/docs/concepts.html">Concepts</a></li>
-        <li><a href="/docs/skills.html">Skills</a></li>
-        <li><a href="/docs/security.html">Security &amp; safety</a></li>
-      </ul>
-    </div>
-    <div class="sidebar-group">
-      <h2>Reference</h2>
-      <ul>
-        <li><a href="/docs/api.html">API &amp; CLI</a></li>
-        <li><a href="/docs/configuration.html">Configuration</a></li>
-        <li><a href="/docs/deployment.html">Deployment</a></li>
-      </ul>
-    </div>
-    <div class="sidebar-group">
-      <h2>Guides</h2>
-      <ul>
-        <li><a href="/docs/cost-optimization.html">Cost optimization</a></li>
-        <li><a href="/docs/interoperability.html">Interoperability</a></li>
-      </ul>
-    </div>
-  </aside>
+<div class="docs-layout wrap">
+  <nav class="docs-sidebar" aria-label="Documentation">
+    <div class="group">Start</div>
+      <a href="/docs/">Overview</a>
+      <a href="/docs/quickstart.html" aria-current="page">Quickstart</a>
+      
+    <div class="group">Core</div>
+      <a href="/docs/concepts.html">Concepts</a>
+      <a href="/docs/skills.html">Skills</a>
+      <a href="/docs/security.html">Security &amp; safety</a>
+      
+    <div class="group">Reference</div>
+      <a href="/docs/api.html">API &amp; CLI</a>
+      <a href="/docs/configuration.html">Configuration</a>
+      <a href="/docs/deployment.html">Deployment</a>
+      
+    <div class="group">Guides</div>
+      <a href="/docs/cost-optimization.html">Cost optimization</a>
+      <a href="/docs/interoperability.html">Interoperability</a>
+      
+  </nav>
 
-  <main id="main" class="doc-main">
+  <main id="main" class="docs-content">
     <h1>Quickstart</h1>
     <p class="lead">
       Install Kopilot from source, point it at an LLM provider, and run your
@@ -184,7 +175,7 @@ ANTHROPIC_API_KEY=sk-ant-...</code></pre>
 </div>
 
 <footer class="site-footer">
-  <div class="footer-inner">
+  <div class="footer-inner wrap">
     <p>Kopilot is an open-source project, released under the MIT License.</p>
     <p><a href="https://github.com/kopilot-ai/kopilot">GitHub</a> · <a href="/docs/">Documentation</a> · <a href="https://github.com/kopilot-ai/kopilot/blob/main/LICENSE">License</a></p>
   </div>

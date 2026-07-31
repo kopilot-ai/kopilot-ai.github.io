@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <rect width="48" height="48" rx="10.5" fill="#175C43"/>
+  <circle cx="24" cy="24" r="15.6" stroke="#FAF8F1" stroke-width="2"
+          stroke-dasharray="85.02 13"
+          stroke-dashoffset="-77.63" stroke-linecap="round"/>
+  <g stroke="#FAF8F1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18.4 15.4v17.6"/>
+    <path d="M34.1 14.4 21.3 24.2"/>
+    <path d="M21.3 24.2 31.9 33"/>
+  </g>
+</svg>

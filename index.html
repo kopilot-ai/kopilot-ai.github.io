@@ -3,198 +3,363 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kopilot — approval-gated AI Kubernetes operations agent</title>
-  <meta name="description" content="Kopilot is an open-source AI agent for Kubernetes operations. It investigates with read-only commands first, and destructive commands are held for human approval.">
+  <title>Kopilot — the AI Kubernetes operator with signing limits</title>
+  <meta name="description" content="Kopilot is an open-source AI agent for Kubernetes. It investigates your cluster freely with read-only commands — and destructive commands require your counter-signature.">
   <link rel="canonical" href="https://kopilot-ai.github.io/">
-  <meta property="og:title" content="Kopilot — approval-gated AI Kubernetes operations agent">
-  <meta property="og:description" content="An open-source AI agent for Kubernetes operations. Read-only investigation first; destructive commands are held for human approval.">
+  <meta property="og:title" content="Kopilot — the AI Kubernetes operator with signing limits">
+  <meta property="og:description" content="An open-source AI agent for Kubernetes. It investigates freely; destructive commands require your counter-signature.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kopilot-ai.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e6e4f'/%3E%3Cpath d='M10 7v18M22 8l-8.5 8L22 24' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='10.5' fill='%23175C43'/%3E%3Ccircle cx='24' cy='24' r='15.6' stroke='%23FAF8F1' stroke-width='2' stroke-dasharray='85.02 13' stroke-dashoffset='-77.02' stroke-linecap='round'/%3E%3Cg stroke='%23FAF8F1' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18.4 15.4v17.6'/%3E%3Cpath d='M34.1 14.4 21.3 24.2'/%3E%3Cpath d='M21.3 24.2 31.9 33'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="/assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
+<!--
+THESIS: Kopilot is trustworthy autonomy — an AI operator whose destructive
+commands require a human counter-signature. The page refuses the category
+default (dark dashboard hero + icon-card grid) and renders trust in the
+graphic language of trust instruments: security printing, certificates,
+dual-control signatures.
+OWN-WORLD: warm security-paper ground (#FAF8F1), engraving green ink (#175C43),
+gilt reserved for risk stamps; guilloché rosettes/bands/corners as generated
+fine-line SVG; double-ruled certificate frames; Besley display, Public Sans
+text, JetBrains Mono serials; one dark "printing plate" surface for terminals.
+STORY: a platform engineer understands in one viewport that the agent
+investigates freely but cannot destroy anything without their signature;
+believes it because the approval instrument is shown as a real object and the
+limits are stated honestly; acts by cloning the repo or reading the docs.
+FIRST VIEWPORT: full-width certificate frame; left, the headline and two
+actions (Get started primary); right, an APPROVAL REQUEST stub — serial,
+command, risk stamp, signature line — that receives its counter-signature and
+embossed rosette seal in the page's one orchestrated moment.
+FORM: dual-control trust instrument (security printing / counter-signature),
+candidate 7 of 7 on the ordered grounded list; seed key c4e48634.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the
+finish review, the verdict, and DESIGN.md.
+-->
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <nav class="nav" aria-label="Main">
+  <nav class="nav wrap" aria-label="Main">
     <a class="brand" href="/">
-      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#0e6e4f"/><path d="M10 7v18M22 8l-8.5 8L22 24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none"><circle cx="24" cy="24" r="18.8" stroke="currentColor" stroke-width="2.35" stroke-dasharray="102.62 15.5" stroke-dashoffset="-93.64" stroke-linecap="round"/><g stroke="currentColor" stroke-width="4.15" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 13.2v21.6"/><path d="M35.6 11.9 20 24.2"/><path d="M20 24.2 32.9 35"/></g></svg>
       <span>Kopilot</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
     <div class="nav-links" id="nav-menu">
       <a href="/docs/">Docs</a>
+      <a href="/docs/security.html">Safety model</a>
       <a href="/design-partner.html">Design partner</a>
-      <a href="https://github.com/kopilot-ai/kopilot">GitHub</a>
+      <a class="nav-cta" href="https://github.com/kopilot-ai/kopilot">GitHub</a>
     </div>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <h1>An AI Kubernetes operations agent that asks before it deletes</h1>
-    <p class="tagline">
-      Kopilot investigates your cluster with read-only commands, explains what it
-      found, and proposes fixes. Destructive commands are never executed directly —
-      they are queued for human approval, and every decision is written to a
-      structured audit log.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="/docs/quickstart.html">Quickstart</a>
-      <a class="btn btn-ghost" href="/docs/security.html">Read the safety model</a>
+
+  <!-- ── The instrument ── -->
+  <div class="wrap hero-outer">
+    <section class="certificate" aria-labelledby="hero-heading">
+      <div class="cert-band" aria-hidden="true"></div>
+      <div class="cert-rosette" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="doc-rule"><strong>KOPILOT</strong> <span>OPEN SOURCE · MIT</span> <span>SELF-HOSTED</span></p>
+          <h1 id="hero-heading">An AI operator for your cluster — with <em>signing&nbsp;limits</em>.</h1>
+          <p class="lede">
+            Kopilot investigates Kubernetes the way an SRE does: reads pods, events,
+            metrics, and logs, then explains what it found. It holds no power of
+            deletion. Every destructive command is drawn up as an approval request
+            and waits for your counter-signature — single-use, ten-minute expiry,
+            written to the audit log.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/docs/quickstart.html">Get started</a>
+            <a class="btn btn-quiet" href="https://github.com/kopilot-ai/kopilot">
+              <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              View source
+            </a>
+          </div>
+        </div>
+
+        <aside class="stub" aria-label="Example approval request">
+          <div class="stub-head"><b>APPROVAL REQUEST</b> <span>№ e3a1f0b2c4d5</span></div>
+          <div class="stub-cmd">kubectl delete deployment reports -n staging</div>
+          <div class="stub-meta">
+            <span class="stamp stamp-risk">RISK · HIGH</span>
+            <span class="stamp stamp-scope">SINGLE-USE · EXPIRES 10:00</span>
+          </div>
+          <div class="stub-sig">
+            <span class="sig-name" aria-hidden="true">A. Okafor</span>
+            <div class="sig-line"></div>
+            <div class="sig-label"><span>COUNTERSIGNED BY</span><span>POST /approvals/…/approve</span></div>
+            <div class="stub-seal"><span>COUNTER<br>SIGNED</span></div>
+          </div>
+          <p class="stub-note">Until a human signs, the command does not run. Denied
+          or expired requests never do.</p>
+        </aside>
+      </div>
+    </section>
+    <p class="microprint" aria-hidden="true">KOPILOT·OPEN·SOURCE·MIT·LICENSE·DESTRUCTIVE·COMMANDS·REQUIRE·COUNTERSIGNATURE·KOPILOT·OPEN·SOURCE·MIT·LICENSE·DESTRUCTIVE·COMMANDS·REQUIRE·COUNTERSIGNATURE·KOPILOT·OPEN·SOURCE·MIT·LICENSE·DESTRUCTIVE·COMMANDS·REQUIRE·COUNTERSIGNATURE</p>
+  </div>
+
+  <!-- ── The procedure ── -->
+  <section class="section" aria-labelledby="procedure-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="procedure-heading">Four entries in the ledger</h2>
+        <p>The sequence is the safety model. Autonomy for reading, dual control for
+        destruction, and a record of everything in between.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row">
+          <div class="ledger-no">1</div>
+          <h3>You ask</h3>
+          <p>In plain language — over the CLI, REST API, Slack, an <code>AITask</code>
+          resource, or MCP. <em>“Review the staging namespace for cost savings.”</em></p>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-no">2</div>
+          <h3>It investigates</h3>
+          <p>A supervisor routes the request to specialist sub-agents that run real
+          <code>kubectl</code> and <code>helm</code> through one audited executor —
+          rate-limited, time-boxed, output-capped. Read-only commands run freely.</p>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-no">3</div>
+          <h3>You countersign</h3>
+          <p>Destructive commands — <code>delete</code>, <code>drain</code>,
+          <code>patch</code>, <code>scale</code>, <code>helm uninstall</code> — are held
+          as approval requests. Review the queue, approve or deny. Protected namespaces
+          such as <code>kube-system</code> are refused outright, never approvable.</p>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-no">4</div>
+          <h3>It goes on the record</h3>
+          <p>Every command, delegation, decision, and result is written to a structured
+          audit log, and each task reports the highest risk it touched.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="example-heading">
-    <h2 id="example-heading">What a session looks like</h2>
-    <p class="transcript-label">Illustrative session — output shortened for readability</p>
-<pre class="transcript">$ kopilot ask "Review the staging namespace for cost savings"
+  <!-- ── Working papers ── -->
+  <section class="section section-tinted" aria-labelledby="papers-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="papers-heading">The working papers</h2>
+        <p>What an investigation actually looks like. The recommendation is free;
+        the delete is not — that boundary is enforced in the executor, not in the
+        prompt.</p>
+      </div>
+      <p class="transcript-label">ILLUSTRATIVE SESSION — OUTPUT SHORTENED</p>
+      <div class="papers">
+        <div class="papers-head"><span>kopilot ask</span><span>staging · cost review</span></div>
+<pre><code><span class="t-cmd">$ kopilot ask "Review the staging namespace for cost savings"</span>
 
-[cost_optimization] kubectl top pods -n staging
+<span class="t-skill">[cost_optimization]</span> <span class="t-dim">kubectl top pods -n staging</span>
 NAME                        CPU(cores)   MEMORY(bytes)
 api-7d9c6bf4b6-l2xkw        19m          212Mi
 api-7d9c6bf4b6-tr8fz        23m          198Mi
 reports-64d5c9b87-x8mzn     1m           38Mi
 
-[cost_optimization] kubectl get deploy -n staging \
-  -o custom-columns='NAME:.metadata.name,READY:.status.readyReplicas,CPU_REQ:.spec.template.spec.containers[0].resources.requests.cpu'
-NAME      READY   CPU_REQ
-api       2       500m
-reports   &lt;none&gt;  250m
-
-Findings
+<span class="t-head">Findings</span>
 - api requests 500m CPU per replica but sustains ~20m (&lt;5% of the
-  request). Memory usage is stable at ~210Mi against a 1Gi request.
+  request). Memory holds near 210Mi against a 1Gi request.
 - reports has had 0 ready replicas for weeks; its Service receives
   no endpoints.
 
-Recommendations
+<span class="t-head">Recommendations</span>
 1. Lower the api CPU request toward 100m and memory toward 384Mi,
    then watch for throttling before making it permanent.
 2. reports looks abandoned. Removing it is destructive, so I did
    not do it:
 
-   kubectl delete deployment reports -n staging
-   -&gt; APPROVAL REQUIRED (high). Pending approval created with id
-      'e3a1f0b2c4d5'. A human operator must approve it before this
-      exact command can run.
-
-$ curl -s -H "Authorization: Bearer $API_AUTH_TOKEN" \
-    "localhost:8080/approvals?status=pending"</pre>
-    <p>
-      The recommendation is free; the delete is not. That boundary is enforced in
-      the executor, not in the prompt. See
-      <a href="/docs/cost-optimization.html">the cost-optimization guide</a> for a
-      full walkthrough.
-    </p>
-  </section>
-
-  <section class="section" aria-labelledby="approval-heading">
-    <h2 id="approval-heading">How the approval workflow works</h2>
-    <ol class="steps">
-      <li>
-        <strong>The agent proposes a destructive command.</strong>
-        <code>kubectl delete</code>, <code>drain</code>, <code>cordon</code>,
-        <code>taint</code>, <code>evict</code>, <code>replace</code>,
-        <code>patch</code>, <code>scale</code>, <code>helm uninstall</code> /
-        <code>rollback</code>, and obfuscated invocations (command substitution,
-        <code>eval</code>, <code>xargs</code>) are all caught before execution.
-      </li>
-      <li>
-        <strong>The executor refuses to run it and registers a pending approval.</strong>
-        The agent reports the approval id to you instead of executing.
-      </li>
-      <li>
-        <strong>A human reviews and decides.</strong> List the queue with
-        <code>GET /approvals</code>, then <code>POST /approvals/{id}/approve</code>
-        or <code>/deny</code>. An optional <code>X-Kopilot-Operator</code> header
-        records who decided.
-      </li>
-      <li>
-        <strong>The approved command runs — once.</strong> Approvals apply to the
-        exact command, are single-use, and expire after 10 minutes. Every
-        transition is written to the audit log.
-      </li>
-    </ol>
-    <p>
-      Destructive commands against <code>kube-system</code>, <code>kube-public</code>,
-      and <code>kube-node-lease</code> (configurable) are refused outright — they are
-      never even approvable. Hard-destructive shell patterns such as
-      <code>rm -rf /</code> and <code>mkfs</code> are always blocked.
-    </p>
-    <div class="warn">
-      <p>
-        Honest limitation: the approval queue is in-memory. It is scoped to a single
-        replica and does not survive a restart. The safety gate is pattern-based
-        defense in depth — it is not a substitute for scoped RBAC on the service
-        account the agent runs under. Details in
-        <a href="/docs/security.html">Security &amp; safety</a>.
-      </p>
+   <span class="t-dim">kubectl delete deployment reports -n staging</span>
+   <span class="t-warn">→ APPROVAL REQUIRED (high). Request № e3a1f0b2c4d5 is
+     pending your counter-signature.</span></code></pre>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="features-heading">
-    <h2 id="features-heading">What is in the box</h2>
-    <ul class="grid-cards">
-      <li>
-        <h3>Supervisor and six skills</h3>
-        <p>A LangGraph supervisor routes each request to YAML-defined sub-agents:
-        security, administration, networking, monitoring, troubleshooting, and
-        cost optimization. You can add your own skills as YAML files.</p>
-      </li>
-      <li>
-        <h3>Four generic tools</h3>
-        <p>Every skill works through the same audited executor:
-        <code>run_kubectl</code>, <code>run_helm</code>, <code>run_shell</code>,
-        and <code>read_resource</code> — with rate limits, timeouts, and output caps.</p>
-      </li>
-      <li>
-        <h3>REST API and CLI</h3>
-        <p>Submit tasks over HTTP or with <code>kopilot ask</code>. Bearer-token
-        auth, HMAC-verified webhooks, task history, and Prometheus metrics.</p>
-      </li>
-      <li>
-        <h3>Kubernetes operator</h3>
-        <p>A Kopf-based operator with <code>AITask</code>, <code>AISkill</code>, and
-        <code>AIPolicy</code> CRDs (<code>kubedevaiops.io/v1alpha1</code>), plus an
-        event watcher that investigates repeated Warning events.</p>
-      </li>
-      <li>
-        <h3>Bring your own LLM</h3>
-        <p>Ollama by default (self-hosted), or OpenAI, Azure OpenAI, Anthropic,
-        or Gemini — switched with a single <code>LLM_PROVIDER</code> variable.</p>
-      </li>
-      <li>
-        <h3>MCP server</h3>
-        <p>Expose Kopilot's task and skill surfaces to other agents over the
-        Model Context Protocol: <code>kopilot mcp</code> with stdio, SSE, or
-        streamable-HTTP transports.</p>
-      </li>
-    </ul>
+  <!-- ── The gate, engraved ── -->
+  <section class="section" aria-labelledby="gate-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="gate-heading">Where the signature sits</h2>
+        <p>One executor, one gate. Every command a sub-agent proposes is classified
+        before it runs; only the safe path is automatic.</p>
+      </div>
+      <div class="schematic">
+        <svg viewBox="0 0 960 320" role="img" aria-label="Pipeline: a prompt goes to the supervisor, then a skill agent, then the safety gate. Read-only commands execute; destructive commands wait in the approval queue for a counter-signature, or are refused for protected namespaces. Everything is written to the audit log.">
+          <g fill="none" stroke="#175C43" stroke-width="1.3">
+            <rect x="14"  y="120" width="120" height="52" rx="2"/>
+            <rect x="188" y="120" width="140" height="52" rx="2"/>
+            <rect x="382" y="120" width="140" height="52" rx="2"/>
+            <rect x="576" y="120" width="130" height="52" rx="2" stroke-width="2"/>
+            <rect x="770" y="30"  width="170" height="52" rx="2"/>
+            <rect x="770" y="120" width="170" height="72" rx="2"/>
+            <rect x="770" y="236" width="170" height="52" rx="2" stroke-dasharray="4 3"/>
+          </g>
+          <g fill="none" stroke="#44564A" stroke-width="1.1">
+            <path d="M134 146h54M328 146h54M522 146h54"/>
+            <path d="M706 138c30-14 34-70 64-79"/>
+            <path d="M706 146h64"/>
+            <path d="M706 156c30 14 34 88 64 100"/>
+            <path d="M855 82v38M855 192v44" stroke-dasharray="3 3"/>
+          </g>
+          <g fill="#44564A" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">
+            <text x="74"  y="141" text-anchor="middle">YOUR</text>
+            <text x="74"  y="157" text-anchor="middle">PROMPT</text>
+            <text x="258" y="141" text-anchor="middle">SUPERVISOR</text>
+            <text x="258" y="157" text-anchor="middle">ROUTES IT</text>
+            <text x="452" y="141" text-anchor="middle">SKILL AGENT</text>
+            <text x="452" y="157" text-anchor="middle">PLANS CMDS</text>
+            <text x="736" y="120" text-anchor="middle" font-size="10">READ-ONLY</text>
+            <text x="742" y="176" text-anchor="middle" font-size="10">DESTRUCTIVE</text>
+          </g>
+          <g fill="#1B2A21" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5" font-weight="600">
+            <text x="641" y="141" text-anchor="middle">SAFETY</text>
+            <text x="641" y="157" text-anchor="middle">GATE</text>
+            <text x="855" y="61" text-anchor="middle">EXECUTED</text>
+            <text x="855" y="150" text-anchor="middle">APPROVAL QUEUE</text>
+            <text x="855" y="167" text-anchor="middle" font-weight="400" font-size="10" fill="#44564A">AWAITS SIGNATURE</text>
+            <text x="855" y="183" text-anchor="middle" font-weight="400" font-size="10" fill="#8A6212">KUBE-SYSTEM: REFUSED</text>
+            <text x="855" y="266" text-anchor="middle">AUDIT LOG</text>
+            <text x="855" y="281" text-anchor="middle" font-weight="400" font-size="10" fill="#44564A">EVERY ENTRY</text>
+          </g>
+        </svg>
+      </div>
+      <div class="provision">
+        <b>Read the fine print.</b> The approval queue is in-memory — single replica,
+        not persisted across restarts. The pattern gate is defense in depth; the
+        service account's RBAC remains the real boundary. Both are stated plainly in
+        <a href="/docs/security.html">the safety model</a>, because a trust instrument
+        that hides its limits isn't one.
+      </div>
+    </div>
   </section>
 
-  <section class="section" aria-labelledby="install-heading">
-    <h2 id="install-heading">Install</h2>
-    <p>
-      Kopilot installs from source today (Python 3.11+). The product is named
-      Kopilot; the Python package is <code>kubedevaiops</code>.
-    </p>
-<pre><code>git clone https://github.com/kopilot-ai/kopilot
-cd kopilot
-pip install -e .
-kopilot ask "Which pods are failing, and why?"</code></pre>
-    <p>
-      A Helm chart ships in the repository (<code>helm/kubedevaiops</code>), and
-      container images are published by CI to GHCR
-      (<code>ghcr.io/kopilot-ai/kopilot</code>). See
-      <a href="/docs/quickstart.html">the quickstart</a> and
-      <a href="/docs/deployment.html">deployment docs</a>.
-    </p>
+  <!-- ── Schedule of powers ── -->
+  <section class="section section-tinted" aria-labelledby="powers-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="powers-heading">Schedule of powers</h2>
+        <p>What the instrument grants, in full.</p>
+      </div>
+      <div class="schedule">
+        <div class="schedule-row">
+          <div class="power">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="3" width="7" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-2.5h14V16"/></svg>
+            <h3>A supervisor and six skills</h3>
+          </div>
+          <p>A LangGraph supervisor routes each request to YAML-defined sub-agents:
+          security, administration, networking, monitoring, troubleshooting, and cost
+          optimization. Add your own skills as YAML files — no Python required.</p>
+        </div>
+        <div class="schedule-row">
+          <div class="power">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>
+            <h3>Four audited tools</h3>
+          </div>
+          <p>Every skill works through the same executor — <code>run_kubectl</code>,
+          <code>run_helm</code>, <code>run_shell</code>, <code>read_resource</code> —
+          with per-task rate limits, 90-second timeouts, and output caps.</p>
+        </div>
+        <div class="schedule-row">
+          <div class="power">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4L4 12l4 8M16 4l4 8-4 8"/></svg>
+            <h3>A REST API and CLI</h3>
+          </div>
+          <p>Submit tasks over HTTP or with <code>kopilot ask</code>. Bearer-token
+          auth, HMAC-verified webhooks, task history, and Prometheus metrics.</p>
+        </div>
+        <div class="schedule-row">
+          <div class="power">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><path d="M12 11v9M12 11L4 6.5M12 11l8-4.5"/></svg>
+            <h3>A Kubernetes operator</h3>
+          </div>
+          <p>A Kopf-based operator with <code>AITask</code>, <code>AISkill</code>, and
+          <code>AIPolicy</code> resources, plus a watcher that opens investigations
+          when Warning events repeat.</p>
+        </div>
+        <div class="schedule-row">
+          <div class="power">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+            <h3>Any of five model providers</h3>
+          </div>
+          <p>Ollama by default — fully self-hosted — or OpenAI, Azure OpenAI,
+          Anthropic, and Gemini, switched with one environment variable.</p>
+        </div>
+        <div class="schedule-row">
+          <div class="power">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3h6v4M12 7v13M6 20h12"/><path d="M5 7h14"/></svg>
+            <h3>An MCP surface for other agents</h3>
+          </div>
+          <p><code>kopilot mcp</code> exposes tasks and portable skills over the Model
+          Context Protocol — stdio, SSE, or streamable-HTTP — so other agents inherit
+          the same signing limits.</p>
+        </div>
+      </div>
+      <div class="chips" style="margin-top: 1.6rem;">
+        <span class="chip"><b>DEFAULT</b> Ollama · self-hosted</span>
+        <span class="chip">OpenAI</span>
+        <span class="chip">Azure OpenAI</span>
+        <span class="chip">Anthropic</span>
+        <span class="chip">Gemini</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Issue your instance ── -->
+  <section class="section" aria-labelledby="issue-heading">
+    <div class="wrap">
+      <div class="issue-grid">
+        <div>
+          <h2 id="issue-heading">Issue your own instance</h2>
+          <div class="issue-notes" style="margin-top: 1.2rem;">
+            <p><b>From source, today.</b> Python 3.11+. The product is named Kopilot;
+            the Python package is <code>kubedevaiops</code>.</p>
+            <p><b>On a cluster.</b> A Helm chart ships in the repository
+            (<code>helm/kubedevaiops</code>), and CI publishes images to
+            <code>ghcr.io/kopilot-ai/kopilot</code>.</p>
+            <p>Then read <a href="/docs/quickstart.html">the quickstart</a> and
+            <a href="/docs/configuration.html">the configuration reference</a>.</p>
+          </div>
+        </div>
+        <div class="codeblock">
+          <button class="copy-btn" type="button" data-copy>Copy</button>
+<pre><code><span class="t-dim"># investigate from your laptop</span>
+git clone https://github.com/kopilot-ai/kopilot
+cd kopilot &amp;&amp; pip install -e .
+kopilot ask "Which pods are failing, and why?"
+
+<span class="t-dim"># or install on a cluster</span>
+helm install kopilot ./helm/kubedevaiops \
+  --set api.authToken=$(openssl rand -hex 24)</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Close ── -->
+  <section class="close-cta section-tinted">
+    <div class="cert-band" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2>Give the agent a pen, <em>keep the seal.</em></h2>
+      <p>Point Kopilot at a cluster and ask it something you'd rather not
+      spend the afternoon on.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/docs/quickstart.html">Get started</a>
+        <a class="btn btn-quiet" href="/docs/">Read the docs</a>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="footer-inner">
+  <div class="footer-inner wrap">
     <p>Kopilot is an open-source project, released under the MIT License.</p>
     <p><a href="https://github.com/kopilot-ai/kopilot">GitHub</a> · <a href="/docs/">Documentation</a> · <a href="https://github.com/kopilot-ai/kopilot/blob/main/LICENSE">License</a></p>
   </div>

@@ -1,39 +1,43 @@
-/* Kopilot site JS: mobile nav toggle + code copy buttons. No dependencies. */
+// Kopilot — minimal, guarded. Mobile nav toggle + copy buttons. No animation theater.
 (function () {
   "use strict";
 
-  // Mobile navigation toggle.
   var toggle = document.querySelector(".nav-toggle");
   var menu = document.getElementById("nav-menu");
   if (toggle && menu) {
     toggle.addEventListener("click", function () {
-      var open = menu.classList.toggle("is-open");
+      var open = menu.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        menu.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("open")) {
+        menu.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
     });
   }
 
-  // Copy buttons on code blocks (pre > code only; transcripts are excluded).
-  if (navigator.clipboard && window.isSecureContext !== false) {
-    var blocks = document.querySelectorAll("pre > code");
-    Array.prototype.forEach.call(blocks, function (code) {
-      var pre = code.parentNode;
-      var wrapper = document.createElement("div");
-      wrapper.className = "code-figure";
-      pre.parentNode.insertBefore(wrapper, pre);
-      wrapper.appendChild(pre);
-
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "copy-btn";
-      btn.textContent = "Copy";
-      btn.setAttribute("aria-label", "Copy code to clipboard");
+  if (navigator.clipboard) {
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        navigator.clipboard.writeText(code.textContent).then(function () {
+        var block = btn.closest(".codeblock, pre");
+        var code = block && block.querySelector("code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText.trim()).then(function () {
+          var prev = btn.textContent;
           btn.textContent = "Copied";
-          setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+          setTimeout(function () { btn.textContent = prev; }, 1600);
         });
       });
-      wrapper.appendChild(btn);
     });
+  } else {
+    document.querySelectorAll("[data-copy]").forEach(function (b) { b.remove(); });
   }
 })();
