@@ -1,214 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Documentation — Kopilot</title>
-  <meta name="description" content="Kopilot docs for quick start, architecture, safety, configuration, and Kubernetes cost optimization workflows.">
+  <meta name="description" content="Kopilot documentation: quickstart, architecture, skills, REST API and CLI reference, configuration, deployment, and the safety model.">
+  <link rel="canonical" href="https://kopilot-ai.github.io/docs/">
   <meta property="og:title" content="Documentation — Kopilot">
-  <meta property="og:description" content="Kopilot docs for quick start, architecture, safety, configuration, and Kubernetes cost optimization workflows.">
+  <meta property="og:description" content="Kopilot documentation: quickstart, architecture, skills, REST API and CLI reference, configuration, deployment, and the safety model.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kopilot-ai.github.io/docs/">
-  <meta property="og:image" content="https://kopilot-ai.github.io/assets/og-cover.svg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Documentation — Kopilot">
-  <meta name="twitter:description" content="Kopilot docs for quick start, architecture, safety, configuration, and Kubernetes cost optimization workflows.">
-  <meta name="twitter:image" content="https://kopilot-ai.github.io/assets/og-cover.svg">
-  <link rel="canonical" href="https://kopilot-ai.github.io/docs/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⎈</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e6e4f'/%3E%3Cpath d='M10 7v18M22 8l-8.5 8L22 24' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
-
-<div class="grid-bg"></div>
-
-<!-- Nav -->
-<nav class="nav">
-  <a href="../" class="nav__logo">
-    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#lg)" stroke-width="2.5"/><circle cx="16" cy="16" r="4" fill="url(#lg)"/><line x1="16" y1="2" x2="16" y2="10" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="22" x2="16" y2="30" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="16" x2="10" y2="16" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="22" y1="16" x2="30" y2="16" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
-    <span>Kopilot</span>
-  </a>
-  <div class="nav__links">
-    <a href="../#features" class="nav__link">Features</a>
-    <a href="./" class="nav__link nav__link--active">Docs</a>
-    <a href="https://github.com/kopilot-ai/kopilot" target="_blank" class="nav__cta">GitHub</a>
-  </div>
-  <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-  </button>
-</nav>
-
-<!-- Layout -->
-<div class="docs-layout">
-  <aside class="sidebar">
-    <div class="sidebar__group">
-      <div class="sidebar__heading">Getting Started</div>
-      <a href="./" class="sidebar__link sidebar__link--active">Overview</a>
-      <a href="getting-started.html" class="sidebar__link">Quick Start</a>
-      <a href="architecture.html" class="sidebar__link">Architecture</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#0e6e4f"/><path d="M10 7v18M22 8l-8.5 8L22 24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span>Kopilot</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+    <div class="nav-links" id="nav-menu">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/design-partner.html">Design partner</a>
+      <a href="https://github.com/kopilot-ai/kopilot">GitHub</a>
     </div>
-    <div class="sidebar__group">
-      <div class="sidebar__heading">Reference</div>
-      <a href="skills.html" class="sidebar__link">Skills</a>
-      <a href="api-reference.html" class="sidebar__link">API Reference</a>
-      <a href="configuration.html" class="sidebar__link">Configuration</a>
+  </nav>
+</header>
+
+<div class="docs">
+  <aside class="sidebar" aria-label="Documentation">
+    <div class="sidebar-group">
+      <h2>Start</h2>
+      <ul>
+        <li><a href="/docs/" aria-current="page">Overview</a></li>
+        <li><a href="/docs/quickstart.html">Quickstart</a></li>
+      </ul>
     </div>
-    <div class="sidebar__group">
-      <div class="sidebar__heading">Operations</div>
-      <a href="deployment.html" class="sidebar__link">Deployment</a>
-      <a href="security.html" class="sidebar__link">Security &amp; Safety</a>
+    <div class="sidebar-group">
+      <h2>Core</h2>
+      <ul>
+        <li><a href="/docs/concepts.html">Concepts</a></li>
+        <li><a href="/docs/skills.html">Skills</a></li>
+        <li><a href="/docs/security.html">Security &amp; safety</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="/docs/api.html">API &amp; CLI</a></li>
+        <li><a href="/docs/configuration.html">Configuration</a></li>
+        <li><a href="/docs/deployment.html">Deployment</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="/docs/cost-optimization.html">Cost optimization</a></li>
+        <li><a href="/docs/interoperability.html">Interoperability</a></li>
+      </ul>
     </div>
   </aside>
 
-  <main class="docs-content">
-    <h1>Kopilot Documentation</h1>
+  <main id="main" class="doc-main">
+    <h1>Documentation</h1>
     <p class="lead">
-      Kopilot is an approval-gated AI operator for Kubernetes teams. Start with cost optimization,
-      then expand into broader agent workflows once you trust the investigation path, approvals,
-      and audit trail.
+      Kopilot is an approval-gated AI agent for Kubernetes operations. It is a
+      Python application built on LangChain and LangGraph: a supervisor agent
+      routes requests to skill-specific sub-agents, and every command those agents
+      want to run passes through a safety-checked executor.
     </p>
 
-    <h2>What is Kopilot?</h2>
-    <p>
-      Kopilot is a <strong>multi-agent system</strong> built on LangChain and LangGraph that
-      operates your Kubernetes clusters through natural language. Instead of writing shell scripts
-      or clicking through dashboards, you describe what you need — and Kopilot's supervisor agent
-      routes your request to a specialized domain sub-agent that runs kubectl, helm, and shell
-      commands on your behalf.
-    </p>
-    <p>
-      Every command passes through a <strong>safety-first executor</strong> that blocks dangerous
-      patterns, enforces protected namespaces, rate-limits operations, and maintains a full audit
-      trail via structured logging and Prometheus metrics.
-    </p>
+    <h2>Where to start</h2>
+    <ul>
+      <li><a href="/docs/quickstart.html">Quickstart</a> — install from source, configure a provider, run your first task.</li>
+      <li><a href="/docs/concepts.html">Concepts</a> — how the supervisor, skills, executor, and operator fit together.</li>
+      <li><a href="/docs/security.html">Security &amp; safety</a> — the approval workflow, what is blocked, and what the safety layer does <em>not</em> protect against.</li>
+    </ul>
 
-    <h2>Key Concepts</h2>
+    <h2>Reference</h2>
+    <ul>
+      <li><a href="/docs/api.html">API &amp; CLI</a> — every REST endpoint, request/response shapes, and CLI commands.</li>
+      <li><a href="/docs/configuration.html">Configuration</a> — all environment variables with their defaults, generated from the settings classes in the source.</li>
+      <li><a href="/docs/deployment.html">Deployment</a> — Helm chart, container image, quickstart manifest, and RBAC notes.</li>
+      <li><a href="/docs/skills.html">Skills</a> — the six built-in skills and how to write your own in YAML.</li>
+    </ul>
 
-    <div class="callout callout--tip">
-      <div class="callout__title">Need proof before you install?</div>
+    <h2>Guides</h2>
+    <ul>
+      <li><a href="/docs/cost-optimization.html">Cost optimization</a> — an end-to-end illustrative session, and what Kopilot deliberately refuses to do automatically.</li>
+      <li><a href="/docs/interoperability.html">Interoperability</a> — MCP server, portable skill manifests, and the agent discovery manifest.</li>
+    </ul>
+
+    <div class="note">
       <p>
-        Start with the <a href="cost-optimization.html" data-track="cta_docs_cost_proof" data-track-location="docs_overview">cost optimization use cases</a> page for
-        prompt-by-prompt examples, evidence, recommendations, and safety boundaries.
+        Naming: the product is <strong>Kopilot</strong>; the Python package and
+        Kubernetes API group are named <code>kubedevaiops</code>. The
+        <code>kopilot</code> and <code>kubedevaiops</code> CLI commands are
+        equivalent.
       </p>
     </div>
-
-    <div class="callout callout--info">
-      <div class="callout__title">Need the agent ecosystem view?</div>
-      <p>
-        Read the <a href="agent-interoperability.html" data-track="cta_docs_agent_interop" data-track-location="docs_overview">agent interoperability guide</a> for the new MCP surface,
-        portable skill manifests, and the current async discovery bridge.
-      </p>
-    </div>
-
-    <h3>Supervisor Agent</h3>
-    <p>
-      The supervisor is the entry point for every task. It analyzes your prompt, determines which
-      domain is most relevant, and delegates to the appropriate sub-agent — or executes simple
-      commands directly. It uses LangGraph's checkpointing for conversation memory within a session.
-    </p>
-
-    <h3>Domain Sub-Agents (Skills)</h3>
-    <p>
-      Each skill is a specialized sub-agent defined by a YAML file containing a system prompt
-      and reference documentation. Kopilot ships with six built-in skills:
-    </p>
-    <ul>
-      <li><strong>Troubleshooting</strong> — Incident triage (crashes, scheduling, nodes, storage)</li>
-      <li><strong>Security</strong> — RBAC, pod security, NetworkPolicy, CIS benchmarks</li>
-      <li><strong>Networking</strong> — Services, Ingress, DNS, connectivity diagnostics</li>
-      <li><strong>Monitoring</strong> — Resource utilization, HPA/VPA, events, Prometheus</li>
-      <li><strong>Cost Optimization</strong> — Right-sizing, idle resources, FinOps</li>
-      <li><strong>Administration</strong> — Deployments, rollouts, scaling, Helm lifecycle</li>
-    </ul>
-    <p>
-      You can also create <strong>custom skills</strong> by writing your own YAML files and
-      pointing Kopilot to them with the <code>SKILL_DIRS</code> environment variable.
-    </p>
-
-    <h3>Executor Middleware</h3>
-    <p>
-      All commands — whether from the supervisor or sub-agents — flow through the executor
-      middleware. This layer provides:
-    </p>
-    <ul>
-      <li>Pre-flight safety assessment (blocked patterns, protected namespaces)</li>
-      <li>Per-thread rate limiting</li>
-      <li>Automatic retries with tenacity on transient failures</li>
-      <li>Output truncation for large responses</li>
-      <li>Prometheus metrics and structured audit logging</li>
-    </ul>
-
-    <h3>Input Channels</h3>
-    <p>
-      Kopilot can receive tasks from multiple sources:
-    </p>
-    <ul>
-      <li><strong>REST API</strong> — FastAPI with OpenAPI docs at <code>/docs</code></li>
-      <li><strong>CLI</strong> — <code>kopilot ask "your prompt"</code> for one-shot usage</li>
-      <li><strong>Slack</strong> — Real-time via Slack Socket Mode</li>
-      <li><strong>Webhooks</strong> — Accept alerts from monitoring systems</li>
-      <li><strong>Kubernetes Events</strong> — Automatic triage when Warning events exceed a threshold</li>
-      <li><strong>AITask CRD</strong> — Native Kubernetes custom resource via Kopf operator</li>
-    </ul>
-
-    <h2>Quick Links</h2>
-
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px; margin-top:24px;">
-      <a href="getting-started.html" class="feature-card" style="padding:24px;">
-        <h3 class="feature-card__title" style="font-size:1rem; margin-bottom:6px;">Quick Start</h3>
-        <p class="feature-card__desc" style="font-size:.85rem;">Install, configure, and run your first task in under 5 minutes.</p>
-      </a>
-      <a href="architecture.html" class="feature-card" style="padding:24px;">
-        <h3 class="feature-card__title" style="font-size:1rem; margin-bottom:6px;">Architecture</h3>
-        <p class="feature-card__desc" style="font-size:.85rem;">Deep dive into the multi-agent system design and data flow.</p>
-      </a>
-      <a href="skills.html" class="feature-card" style="padding:24px;">
-        <h3 class="feature-card__title" style="font-size:1rem; margin-bottom:6px;">Skills Reference</h3>
-        <p class="feature-card__desc" style="font-size:.85rem;">All six built-in skills and how to create custom ones.</p>
-      </a>
-      <a href="api-reference.html" class="feature-card" style="padding:24px;">
-        <h3 class="feature-card__title" style="font-size:1rem; margin-bottom:6px;">API Reference</h3>
-        <p class="feature-card__desc" style="font-size:.85rem;">Every endpoint with request/response examples.</p>
-      </a>
-      <a href="configuration.html" class="feature-card" style="padding:24px;">
-        <h3 class="feature-card__title" style="font-size:1rem; margin-bottom:6px;">Configuration</h3>
-        <p class="feature-card__desc" style="font-size:.85rem;">All environment variables and settings, grouped by category.</p>
-      </a>
-      <a href="deployment.html" class="feature-card" style="padding:24px;">
-        <h3 class="feature-card__title" style="font-size:1rem; margin-bottom:6px;">Deployment</h3>
-        <p class="feature-card__desc" style="font-size:.85rem;">Docker, Helm, CRDs, and production considerations.</p>
-      </a>
-      <a href="security.html" class="feature-card" style="padding:24px;">
-        <h3 class="feature-card__title" style="font-size:1rem; margin-bottom:6px;">Security &amp; Safety</h3>
-        <p class="feature-card__desc" style="font-size:.85rem;">Safety mechanisms, protected namespaces, and audit logging.</p>
-      </a>
-    </div>
-
-    <h2>System Requirements</h2>
-    <table>
-      <thead>
-        <tr><th>Requirement</th><th>Details</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Python</td><td>3.11 or later</td></tr>
-        <tr><td>kubectl</td><td>Must be on <code>PATH</code> and configured for your cluster</td></tr>
-        <tr><td>Helm</td><td>v3+ (optional, for helm operations)</td></tr>
-        <tr><td>LLM Provider</td><td>At least one: Ollama (default), OpenAI, Azure OpenAI, Gemini, or Anthropic</td></tr>
-        <tr><td>Cluster Access</td><td>In-cluster SA or local kubeconfig</td></tr>
-      </tbody>
-    </table>
-
-    <h2>License</h2>
-    <p>
-      Kopilot is released under the <strong>MIT License</strong>. You are free to use, modify,
-      and distribute it in personal and commercial projects.
-    </p>
   </main>
 </div>
 
-<script src="../assets/js/main.js"></script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Kopilot is an open-source project, released under the MIT License.</p>
+    <p><a href="https://github.com/kopilot-ai/kopilot">GitHub</a> · <a href="/docs/">Documentation</a> · <a href="https://github.com/kopilot-ai/kopilot/blob/main/LICENSE">License</a></p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
 </body>
 </html>

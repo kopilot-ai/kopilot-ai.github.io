@@ -1,266 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Configuration — Kopilot</title>
-  <meta name="description" content="Environment variables and provider settings for Kopilot, including LLMs, safety controls, and observability.">
+  <meta name="description" content="Every Kopilot environment variable with its default value, mirroring the settings classes in config.py.">
+  <link rel="canonical" href="https://kopilot-ai.github.io/docs/configuration.html">
   <meta property="og:title" content="Configuration — Kopilot">
-  <meta property="og:description" content="Environment variables and provider settings for Kopilot, including LLMs, safety controls, and observability.">
+  <meta property="og:description" content="Every Kopilot environment variable with its default value, mirroring the settings classes in config.py.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kopilot-ai.github.io/docs/configuration.html">
-  <meta property="og:image" content="https://kopilot-ai.github.io/assets/og-cover.svg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Configuration — Kopilot">
-  <meta name="twitter:description" content="Environment variables and provider settings for Kopilot, including LLMs, safety controls, and observability.">
-  <meta name="twitter:image" content="https://kopilot-ai.github.io/assets/og-cover.svg">
-  <link rel="canonical" href="https://kopilot-ai.github.io/docs/configuration.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⎈</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e6e4f'/%3E%3Cpath d='M10 7v18M22 8l-8.5 8L22 24' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
-<div class="grid-bg"></div>
-
-<nav class="nav">
-  <a href="../" class="nav__logo">
-    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#lg)" stroke-width="2.5"/><circle cx="16" cy="16" r="4" fill="url(#lg)"/><line x1="16" y1="2" x2="16" y2="10" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="22" x2="16" y2="30" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="16" x2="10" y2="16" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="22" y1="16" x2="30" y2="16" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
-    <span>Kopilot</span>
-  </a>
-  <div class="nav__links">
-    <a href="../#features" class="nav__link">Features</a>
-    <a href="./" class="nav__link nav__link--active">Docs</a>
-    <a href="https://github.com/kopilot-ai/kopilot" target="_blank" class="nav__cta">GitHub</a>
-  </div>
-  <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-  </button>
-</nav>
-
-<div class="docs-layout">
-  <aside class="sidebar">
-    <div class="sidebar__group">
-      <div class="sidebar__heading">Getting Started</div>
-      <a href="./" class="sidebar__link">Overview</a>
-      <a href="getting-started.html" class="sidebar__link">Quick Start</a>
-      <a href="architecture.html" class="sidebar__link">Architecture</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#0e6e4f"/><path d="M10 7v18M22 8l-8.5 8L22 24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span>Kopilot</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+    <div class="nav-links" id="nav-menu">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/design-partner.html">Design partner</a>
+      <a href="https://github.com/kopilot-ai/kopilot">GitHub</a>
     </div>
-    <div class="sidebar__group">
-      <div class="sidebar__heading">Reference</div>
-      <a href="skills.html" class="sidebar__link">Skills</a>
-      <a href="api-reference.html" class="sidebar__link">API Reference</a>
-      <a href="configuration.html" class="sidebar__link">Configuration</a>
+  </nav>
+</header>
+
+<div class="docs">
+  <aside class="sidebar" aria-label="Documentation">
+    <div class="sidebar-group">
+      <h2>Start</h2>
+      <ul>
+        <li><a href="/docs/">Overview</a></li>
+        <li><a href="/docs/quickstart.html">Quickstart</a></li>
+      </ul>
     </div>
-    <div class="sidebar__group">
-      <div class="sidebar__heading">Operations</div>
-      <a href="deployment.html" class="sidebar__link">Deployment</a>
-      <a href="security.html" class="sidebar__link">Security &amp; Safety</a>
+    <div class="sidebar-group">
+      <h2>Core</h2>
+      <ul>
+        <li><a href="/docs/concepts.html">Concepts</a></li>
+        <li><a href="/docs/skills.html">Skills</a></li>
+        <li><a href="/docs/security.html">Security &amp; safety</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="/docs/api.html">API &amp; CLI</a></li>
+        <li><a href="/docs/configuration.html" aria-current="page">Configuration</a></li>
+        <li><a href="/docs/deployment.html">Deployment</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="/docs/cost-optimization.html">Cost optimization</a></li>
+        <li><a href="/docs/interoperability.html">Interoperability</a></li>
+      </ul>
     </div>
   </aside>
 
-  <main class="docs-content">
+  <main id="main" class="doc-main">
     <h1>Configuration</h1>
     <p class="lead">
-      Kopilot is configured through environment variables or a <code>.env</code> file.
-      All settings are managed via Pydantic Settings, providing type validation and sensible defaults.
+      All configuration is environment variables, optionally loaded from a
+      <code>.env</code> file. The tables below mirror the settings classes in
+      <code>src/kubedevaiops/config.py</code>, with the actual defaults.
     </p>
 
-    <h2>LLM Provider Settings</h2>
-    <p>
-      Configure which LLM provider to use and its connection details. Only the settings
-      for your chosen provider need to be set.
-    </p>
-
-    <h3>General</h3>
-    <table>
-      <thead>
-        <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>LLM_PROVIDER</code></td><td><code>ollama</code></td><td>LLM provider: <code>ollama</code>, <code>openai</code>, <code>azure_openai</code>, <code>gemini</code>, or <code>anthropic</code></td></tr>
-        <tr><td><code>LLM_TEMPERATURE</code></td><td><code>0.1</code></td><td>Sampling temperature for LLM responses</td></tr>
-      </tbody>
-    </table>
-
-    <h3>Ollama</h3>
-    <table>
-      <thead>
-        <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>OLLAMA_MODEL</code></td><td><code>llama3.1</code></td><td>Ollama model name</td></tr>
-        <tr><td><code>OLLAMA_BASE_URL</code></td><td><code>http://localhost:11434</code></td><td>Ollama server URL</td></tr>
-      </tbody>
-    </table>
-
-    <h3>OpenAI</h3>
-    <table>
-      <thead>
-        <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>OPENAI_API_KEY</code></td><td>—</td><td>OpenAI API key</td></tr>
-        <tr><td><code>OPENAI_MODEL</code></td><td><code>gpt-4o</code></td><td>OpenAI model name</td></tr>
-      </tbody>
-    </table>
-
-    <h3>Azure OpenAI</h3>
-    <table>
-      <thead>
-        <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>AZURE_OPENAI_API_KEY</code></td><td>—</td><td>Azure OpenAI API key</td></tr>
-        <tr><td><code>AZURE_OPENAI_ENDPOINT</code></td><td>—</td><td>Azure OpenAI endpoint URL</td></tr>
-        <tr><td><code>AZURE_OPENAI_DEPLOYMENT</code></td><td>—</td><td>Deployment name</td></tr>
-        <tr><td><code>AZURE_OPENAI_API_VERSION</code></td><td><code>2024-02-01</code></td><td>API version</td></tr>
-      </tbody>
-    </table>
-
-    <h3>Google Gemini</h3>
-    <table>
-      <thead>
-        <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>GEMINI_API_KEY</code></td><td>—</td><td>Google Gemini API key</td></tr>
-        <tr><td><code>GEMINI_MODEL</code></td><td><code>gemini-pro</code></td><td>Gemini model name</td></tr>
-      </tbody>
-    </table>
-
-    <h3>Anthropic</h3>
-    <table>
-      <thead>
-        <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>ANTHROPIC_API_KEY</code></td><td>—</td><td>Anthropic API key</td></tr>
-        <tr><td><code>ANTHROPIC_MODEL</code></td><td><code>claude-3-sonnet</code></td><td>Anthropic model name</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Kubernetes Settings</h2>
-    <table>
-      <thead>
-        <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>K8S_NAMESPACE</code></td><td><code>default</code></td><td>Default target namespace for operations</td></tr>
-        <tr><td><code>KUBECONFIG</code></td><td>—</td><td>Path to kubeconfig file (uses in-cluster config if not set)</td></tr>
-      </tbody>
-    </table>
-
-    <h2>API Settings</h2>
-    <table>
-      <thead>
-        <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>API_HOST</code></td><td><code>0.0.0.0</code></td><td>API server bind address</td></tr>
-        <tr><td><code>API_PORT</code></td><td><code>8080</code></td><td>API server port</td></tr>
-        <tr><td><code>API_CORS_ORIGINS</code></td><td><code>["*"]</code></td><td>Allowed CORS origins (JSON array)</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Skills Settings</h2>
-    <table>
-      <thead>
-        <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>ENABLED_SKILLS</code></td><td>All skills</td><td>JSON array of skill names to enable</td></tr>
-        <tr><td><code>SKILL_DIRS</code></td><td>—</td><td>Additional directories for custom skill YAML files (separated by <code>;</code> on Windows, <code>:</code> on Linux)</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Safety Settings</h2>
-    <table>
-      <thead>
-        <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>SAFETY_PROTECTED_NAMESPACES</code></td><td><code>kube-system, kube-public, kube-node-lease</code></td><td>Comma-separated list of namespaces protected from destructive operations</td></tr>
-        <tr><td><code>SAFETY_MAX_CONCURRENT_TASKS</code></td><td><code>5</code></td><td>Maximum number of tasks that can run concurrently</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Slack Settings</h2>
-    <table>
-      <thead>
-        <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>SLACK_BOT_TOKEN</code></td><td>—</td><td>Slack bot OAuth token (<code>xoxb-...</code>)</td></tr>
-        <tr><td><code>SLACK_APP_TOKEN</code></td><td>—</td><td>Slack app-level token for Socket Mode (<code>xapp-...</code>)</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Logging &amp; Metrics Settings</h2>
-    <table>
-      <thead>
-        <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>LOG_LEVEL</code></td><td><code>INFO</code></td><td>Logging level: <code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code></td></tr>
-        <tr><td><code>LOG_FORMAT</code></td><td><code>json</code></td><td>Log output format: <code>json</code> or <code>console</code></td></tr>
-        <tr><td><code>METRICS_ENABLED</code></td><td><code>true</code></td><td>Enable Prometheus metrics at <code>/metrics</code></td></tr>
-        <tr><td><code>METRICS_PORT</code></td><td><code>8080</code></td><td>Metrics port (served on the same FastAPI server)</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Complete .env Example</h2>
-    <div class="code-block">
-      <div class="code-block__header">
-        <span>.env</span>
-        <button class="code-block__copy">Copy</button>
-      </div>
-      <pre><span class="token-comment"># ─── LLM Provider ─────────────────────────────────</span>
-<span class="token-property">LLM_PROVIDER</span>=<span class="token-string">openai</span>
-<span class="token-property">LLM_TEMPERATURE</span>=<span class="token-number">0.1</span>
-
-<span class="token-comment"># ─── OpenAI ────────────────────────────────────────</span>
-<span class="token-property">OPENAI_API_KEY</span>=<span class="token-string">sk-your-api-key-here</span>
-<span class="token-property">OPENAI_MODEL</span>=<span class="token-string">gpt-4o</span>
-
-<span class="token-comment"># ─── Kubernetes ────────────────────────────────────</span>
-<span class="token-property">K8S_NAMESPACE</span>=<span class="token-string">default</span>
-<span class="token-comment"># KUBECONFIG=/path/to/kubeconfig  # optional</span>
-
-<span class="token-comment"># ─── API ───────────────────────────────────────────</span>
-<span class="token-property">API_HOST</span>=<span class="token-string">0.0.0.0</span>
-<span class="token-property">API_PORT</span>=<span class="token-number">8080</span>
-<span class="token-property">API_CORS_ORIGINS</span>=<span class="token-string">["*"]</span>
-
-<span class="token-comment"># ─── Skills ────────────────────────────────────────</span>
-<span class="token-comment"># ENABLED_SKILLS=["troubleshooting","security","networking","monitoring","cost_optimization","administration"]</span>
-<span class="token-comment"># SKILL_DIRS=/opt/kopilot/custom-skills</span>
-
-<span class="token-comment"># ─── Safety ────────────────────────────────────────</span>
-<span class="token-property">SAFETY_PROTECTED_NAMESPACES</span>=<span class="token-string">kube-system,kube-public,kube-node-lease</span>
-<span class="token-property">SAFETY_MAX_CONCURRENT_TASKS</span>=<span class="token-number">5</span>
-
-<span class="token-comment"># ─── Slack (optional) ─────────────────────────────</span>
-<span class="token-comment"># SLACK_BOT_TOKEN=xoxb-...</span>
-<span class="token-comment"># SLACK_APP_TOKEN=xapp-...</span>
-
-<span class="token-comment"># ─── Logging & Metrics ────────────────────────────</span>
-<span class="token-property">LOG_LEVEL</span>=<span class="token-string">INFO</span>
-<span class="token-property">LOG_FORMAT</span>=<span class="token-string">json</span>
-<span class="token-property">METRICS_ENABLED</span>=<span class="token-keyword">true</span></pre>
-    </div>
-
-    <div class="callout callout--warn">
-      <div class="callout__title">Sensitive values</div>
+    <div class="note">
       <p>
-        Never commit <code>.env</code> files with API keys to version control. Use your
-        platform's secret management (Kubernetes Secrets, Vault, etc.) for production deployments.
+        List-valued variables are parsed as JSON arrays, e.g.
+        <code>SAFETY_PROTECTED_NAMESPACES=["kube-system","kube-public"]</code>.
       </p>
     </div>
+
+    <h2 id="llm">LLM</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>LLM_PROVIDER</code></td><td><code>ollama</code></td><td>One of <code>ollama</code>, <code>openai</code>, <code>azure_openai</code>, <code>anthropic</code>, <code>gemini</code>.</td></tr>
+        <tr><td><code>LLM_MODEL</code></td><td><code>gpt-oss:20b</code></td><td>Generic model name; used by the Ollama provider. Hosted providers use their own model variables below.</td></tr>
+        <tr><td><code>LLM_TEMPERATURE</code></td><td><code>0.1</code></td><td>Sampling temperature.</td></tr>
+        <tr><td><code>LLM_MAX_TOKENS</code></td><td><code>4096</code></td><td>Maximum tokens per completion.</td></tr>
+        <tr><td><code>LLM_REQUEST_TIMEOUT</code></td><td><code>120</code></td><td>LLM request timeout in seconds.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="providers">Providers</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>OLLAMA_BASE_URL</code></td><td><code>http://localhost:11434</code></td><td>Ollama server URL. There is no <code>OLLAMA_MODEL</code> variable — use <code>LLM_MODEL</code>.</td></tr>
+        <tr><td><code>OPENAI_API_KEY</code></td><td><em>(empty)</em></td><td>OpenAI API key.</td></tr>
+        <tr><td><code>OPENAI_MODEL</code></td><td><code>gpt-4o</code></td><td>OpenAI model.</td></tr>
+        <tr><td><code>AZURE_OPENAI_ENDPOINT</code></td><td><em>(empty)</em></td><td>Azure OpenAI endpoint URL.</td></tr>
+        <tr><td><code>AZURE_OPENAI_API_KEY</code></td><td><em>(empty)</em></td><td>Azure OpenAI API key.</td></tr>
+        <tr><td><code>AZURE_OPENAI_DEPLOYMENT</code></td><td><code>gpt-4o</code></td><td>Azure deployment name.</td></tr>
+        <tr><td><code>AZURE_OPENAI_API_VERSION</code></td><td><code>2024-08-01-preview</code></td><td>Azure API version.</td></tr>
+        <tr><td><code>ANTHROPIC_API_KEY</code></td><td><em>(empty)</em></td><td>Anthropic API key.</td></tr>
+        <tr><td><code>ANTHROPIC_MODEL</code></td><td><code>claude-opus-5</code></td><td>Anthropic model.</td></tr>
+        <tr><td><code>GEMINI_API_KEY</code></td><td><em>(empty)</em></td><td>Google AI API key.</td></tr>
+        <tr><td><code>GEMINI_MODEL</code></td><td><code>gemini-2.5-flash</code></td><td>Gemini model.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="k8s">Kubernetes</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>KUBECONFIG</code></td><td><em>(empty)</em></td><td>Path to a kubeconfig. Empty uses in-cluster config or <code>~/.kube/config</code>.</td></tr>
+        <tr><td><code>K8S_NAMESPACE</code></td><td><code>kubedevaiops</code></td><td>Namespace the agent itself operates in.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="api">API server</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>API_HOST</code></td><td><code>0.0.0.0</code></td><td>Bind address.</td></tr>
+        <tr><td><code>API_PORT</code></td><td><code>8080</code></td><td>Port.</td></tr>
+        <tr><td><code>API_CORS_ORIGINS</code></td><td><code>[]</code></td><td>CORS origin allowlist for browser clients. Empty disables CORS entirely; <code>*</code> is deliberately not the default.</td></tr>
+        <tr><td><code>API_AUTH_TOKEN</code></td><td><em>(empty)</em></td><td>Bearer token required on <code>/tasks</code>, <code>/tasks/history</code>, <code>/metrics</code>, and <code>/approvals</code> when set. Unset = open dev mode, with a startup warning.</td></tr>
+        <tr><td><code>API_WEBHOOK_SECRET</code></td><td><em>(empty)</em></td><td>HMAC-SHA256 shared secret for <code>POST /webhook</code>. Webhooks are disabled (403) when unset.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="slack">Slack</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>SLACK_ENABLED</code></td><td><code>false</code></td><td>Declared in settings but not currently consulted at startup — the bot starts whenever both tokens below are set.</td></tr>
+        <tr><td><code>SLACK_BOT_TOKEN</code></td><td><em>(empty)</em></td><td>Bot token (<code>xoxb-…</code>). The Socket Mode bot starts when this and <code>SLACK_APP_TOKEN</code> are both set.</td></tr>
+        <tr><td><code>SLACK_APP_TOKEN</code></td><td><em>(empty)</em></td><td>App-level token (<code>xapp-…</code>) for Socket Mode.</td></tr>
+        <tr><td><code>SLACK_SIGNING_SECRET</code></td><td><em>(empty)</em></td><td>Slack signing secret.</td></tr>
+        <tr><td><code>SLACK_ALLOWED_USERS</code></td><td><code>[]</code></td><td>Slack user IDs allowed to run tasks. Empty allows all workspace members — not recommended outside sandboxes.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="safety">Safety</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>SAFETY_DRY_RUN_DEFAULT</code></td><td><code>false</code></td><td>Prefer dry-run behaviour for structured actions.</td></tr>
+        <tr><td><code>SAFETY_REQUIRE_APPROVAL_DESTRUCTIVE</code></td><td><code>true</code></td><td>Gate destructive commands behind human approval. Turning this off removes the approval gate — do not do that on a cluster you care about.</td></tr>
+        <tr><td><code>SAFETY_MAX_CONCURRENT_TASKS</code></td><td><code>5</code></td><td>Concurrent task limit; excess API requests get 429.</td></tr>
+        <tr><td><code>SAFETY_PROTECTED_NAMESPACES</code></td><td><code>["kube-system","kube-public","kube-node-lease"]</code></td><td>Namespaces where destructive commands are refused outright (never approvable).</td></tr>
+        <tr><td><code>SAFETY_READ_PATHS</code></td><td><code>["/etc/kubedevaiops"]</code></td><td>Directories <code>read_resource</code> may read files from. Empty disables file reads.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="observability">Observability</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>LOG_LEVEL</code></td><td><code>INFO</code></td><td>Log level.</td></tr>
+        <tr><td><code>LOG_FORMAT</code></td><td><code>json</code></td><td><code>json</code> (structured) or console rendering.</td></tr>
+        <tr><td><code>METRICS_ENABLED</code></td><td><code>true</code></td><td>Expose Prometheus metrics.</td></tr>
+        <tr><td><code>METRICS_PORT</code></td><td><code>9090</code></td><td>Metrics port used by the deployment manifests.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="skills">Skills</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>ENABLED_SKILLS</code></td><td><code>["security","administration","networking","monitoring","troubleshooting","cost_optimization"]</code></td><td>Skills to activate. A discovered skill YAML is ignored unless its name is listed here.</td></tr>
+        <tr><td><code>SKILL_DIRS</code></td><td><em>(empty)</em></td><td>Extra directories to scan for skill YAML files (colon-separated; semicolon on Windows). Read directly from the environment by the skill loader.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
   </main>
 </div>
 
-<script src="../assets/js/main.js"></script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Kopilot is an open-source project, released under the MIT License.</p>
+    <p><a href="https://github.com/kopilot-ai/kopilot">GitHub</a> · <a href="/docs/">Documentation</a> · <a href="https://github.com/kopilot-ai/kopilot/blob/main/LICENSE">License</a></p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
 </body>
 </html>

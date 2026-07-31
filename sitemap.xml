@@ -3,12 +3,13 @@
   <url><loc>https://kopilot-ai.github.io/</loc></url>
   <url><loc>https://kopilot-ai.github.io/design-partner.html</loc></url>
   <url><loc>https://kopilot-ai.github.io/docs/</loc></url>
-  <url><loc>https://kopilot-ai.github.io/docs/agent-interoperability.html</loc></url>
-  <url><loc>https://kopilot-ai.github.io/docs/getting-started.html</loc></url>
-  <url><loc>https://kopilot-ai.github.io/docs/architecture.html</loc></url>
+  <url><loc>https://kopilot-ai.github.io/docs/quickstart.html</loc></url>
+  <url><loc>https://kopilot-ai.github.io/docs/concepts.html</loc></url>
   <url><loc>https://kopilot-ai.github.io/docs/skills.html</loc></url>
-  <url><loc>https://kopilot-ai.github.io/docs/api-reference.html</loc></url>
+  <url><loc>https://kopilot-ai.github.io/docs/api.html</loc></url>
   <url><loc>https://kopilot-ai.github.io/docs/configuration.html</loc></url>
   <url><loc>https://kopilot-ai.github.io/docs/deployment.html</loc></url>
   <url><loc>https://kopilot-ai.github.io/docs/security.html</loc></url>
+  <url><loc>https://kopilot-ai.github.io/docs/cost-optimization.html</loc></url>
+  <url><loc>https://kopilot-ai.github.io/docs/interoperability.html</loc></url>
 </urlset>

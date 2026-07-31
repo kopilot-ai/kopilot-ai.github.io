@@ -1,344 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Security &amp; Safety — Kopilot</title>
-  <meta name="description" content="Review Kopilot's approval gates, protected namespaces, audit logging, and safety-first execution model.">
-  <meta property="og:title" content="Security &amp; Safety — Kopilot">
-  <meta property="og:description" content="Review Kopilot's approval gates, protected namespaces, audit logging, and safety-first execution model.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security &amp; safety — Kopilot</title>
+  <meta name="description" content="Kopilot's safety model: risk assessment, the human approval workflow, protected namespaces, blocked patterns, API auth, audit logging, and honest limitations.">
+  <link rel="canonical" href="https://kopilot-ai.github.io/docs/security.html">
+  <meta property="og:title" content="Security &amp; safety — Kopilot">
+  <meta property="og:description" content="Kopilot's safety model: risk assessment, the human approval workflow, protected namespaces, blocked patterns, API auth, audit logging, and honest limitations.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kopilot-ai.github.io/docs/security.html">
-  <meta property="og:image" content="https://kopilot-ai.github.io/assets/og-cover.svg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Security &amp; Safety — Kopilot">
-  <meta name="twitter:description" content="Review Kopilot's approval gates, protected namespaces, audit logging, and safety-first execution model.">
-  <meta name="twitter:image" content="https://kopilot-ai.github.io/assets/og-cover.svg">
-  <link rel="canonical" href="https://kopilot-ai.github.io/docs/security.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⎈</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e6e4f'/%3E%3Cpath d='M10 7v18M22 8l-8.5 8L22 24' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
-<div class="grid-bg"></div>
-
-<nav class="nav">
-  <a href="../" class="nav__logo">
-    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#lg)" stroke-width="2.5"/><circle cx="16" cy="16" r="4" fill="url(#lg)"/><line x1="16" y1="2" x2="16" y2="10" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="22" x2="16" y2="30" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="16" x2="10" y2="16" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="22" y1="16" x2="30" y2="16" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
-    <span>Kopilot</span>
-  </a>
-  <div class="nav__links">
-    <a href="../#features" class="nav__link">Features</a>
-    <a href="./" class="nav__link nav__link--active">Docs</a>
-    <a href="https://github.com/kopilot-ai/kopilot" target="_blank" class="nav__cta">GitHub</a>
-  </div>
-  <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-  </button>
-</nav>
-
-<div class="docs-layout">
-  <aside class="sidebar">
-    <div class="sidebar__group">
-      <div class="sidebar__heading">Getting Started</div>
-      <a href="./" class="sidebar__link">Overview</a>
-      <a href="getting-started.html" class="sidebar__link">Quick Start</a>
-      <a href="architecture.html" class="sidebar__link">Architecture</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#0e6e4f"/><path d="M10 7v18M22 8l-8.5 8L22 24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span>Kopilot</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+    <div class="nav-links" id="nav-menu">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/design-partner.html">Design partner</a>
+      <a href="https://github.com/kopilot-ai/kopilot">GitHub</a>
     </div>
-    <div class="sidebar__group">
-      <div class="sidebar__heading">Reference</div>
-      <a href="skills.html" class="sidebar__link">Skills</a>
-      <a href="api-reference.html" class="sidebar__link">API Reference</a>
-      <a href="configuration.html" class="sidebar__link">Configuration</a>
+  </nav>
+</header>
+
+<div class="docs">
+  <aside class="sidebar" aria-label="Documentation">
+    <div class="sidebar-group">
+      <h2>Start</h2>
+      <ul>
+        <li><a href="/docs/">Overview</a></li>
+        <li><a href="/docs/quickstart.html">Quickstart</a></li>
+      </ul>
     </div>
-    <div class="sidebar__group">
-      <div class="sidebar__heading">Operations</div>
-      <a href="deployment.html" class="sidebar__link">Deployment</a>
-      <a href="security.html" class="sidebar__link">Security &amp; Safety</a>
+    <div class="sidebar-group">
+      <h2>Core</h2>
+      <ul>
+        <li><a href="/docs/concepts.html">Concepts</a></li>
+        <li><a href="/docs/skills.html">Skills</a></li>
+        <li><a href="/docs/security.html" aria-current="page">Security &amp; safety</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="/docs/api.html">API &amp; CLI</a></li>
+        <li><a href="/docs/configuration.html">Configuration</a></li>
+        <li><a href="/docs/deployment.html">Deployment</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="/docs/cost-optimization.html">Cost optimization</a></li>
+        <li><a href="/docs/interoperability.html">Interoperability</a></li>
+      </ul>
     </div>
   </aside>
 
-  <main class="docs-content">
-    <h1>Security &amp; Safety</h1>
+  <main id="main" class="doc-main">
+    <h1>Security &amp; safety</h1>
     <p class="lead">
-      Kopilot operates with a safety-first philosophy. Every command passes through multiple
-      layers of protection before reaching your cluster, and every action is fully auditable.
+      Kopilot's premise is that an AI agent may propose anything but execute
+      only what a policy — and where it matters, a human — allows. This page
+      describes each layer, and just as importantly, what the layers do
+      <em>not</em> guarantee.
     </p>
 
-    <h2>Safety Architecture</h2>
+    <h2 id="risk">Risk assessment</h2>
     <p>
-      The safety system is implemented across two layers: the <strong>safety module</strong>
-      (<code>agent/safety.py</code>) and the <strong>executor middleware</strong>
-      (<code>executor/middleware.py</code>). Together, they form a comprehensive defense
-      against unintended or dangerous operations.
+      Every command a sub-agent wants to run is classified before execution:
+      <code>low</code> (read-only), <code>medium</code> (mutating but not
+      destructive, e.g. <code>kubectl apply</code>), <code>high</code>
+      (destructive), or <code>critical</code> (blocked). A task's response
+      reports the highest risk seen across all commands it attempted.
     </p>
 
-    <div class="code-block">
-      <div class="code-block__header"><span>Safety Pipeline</span></div>
-      <pre>
-Command from Agent
-    │
-    ├─ 1. Blocked Pattern Check ──→ BLOCKED (hard stop)
-    │
-    ├─ 2. Protected Namespace ────→ BLOCKED for destructive ops
-    │
-    ├─ 3. Destructive Action ─────→ APPROVAL REQUIRED (soft block)
-    │
-    ├─ 4. Rate Limit Check ───────→ RATE LIMITED (retry later)
-    │
-    └─ 5. Execute ────────────────→ Result + audit log</pre>
-    </div>
-
-    <h2>Command Safety Assessment</h2>
-    <p>
-      The <code>assess_command()</code> function in <code>safety.py</code> evaluates every
-      kubectl and helm command string using regex-based pattern matching. Commands are classified
-      into three categories:
-    </p>
-
-    <h3>Allowed</h3>
-    <p>Read-only and non-destructive operations pass through without restriction:</p>
+    <h2 id="approval">The approval gate</h2>
+    <p>Commands classified as destructive are not executed. The set includes:</p>
     <ul>
-      <li><code>kubectl get</code>, <code>kubectl describe</code>, <code>kubectl logs</code></li>
-      <li><code>kubectl top</code>, <code>kubectl explain</code></li>
-      <li><code>helm list</code>, <code>helm status</code>, <code>helm history</code></li>
-    </ul>
-
-    <h3>Requires Approval</h3>
-    <p>
-      Potentially destructive operations are flagged as requiring approval. The safety module
-      returns an "APPROVAL REQUIRED" message to the LLM agent, which includes the command
-      details and the reason for the flag:
-    </p>
-    <ul>
-      <li><code>kubectl delete</code> (any resource)</li>
-      <li><code>kubectl drain</code>, <code>kubectl cordon</code></li>
-      <li><code>helm uninstall</code>, <code>helm rollback</code></li>
-      <li>Any write operation targeting a protected namespace</li>
-    </ul>
-
-    <h3>Blocked</h3>
-    <p>
-      Certain patterns are unconditionally blocked and will never be executed:
-    </p>
-
-    <table>
-      <thead>
-        <tr><th>Category</th><th>Blocked Patterns</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Shell</strong></td>
-          <td>
-            <code>rm -rf /</code>, fork bombs (<code>:(){ :|:& };:</code>),
-            <code>mkfs</code>, <code>dd</code> targeting block devices,
-            <code>chmod -R 777 /</code>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>kubectl</strong></td>
-          <td>
-            Operations on core system resources in protected namespaces
-            (e.g., deleting the API server, etcd, or scheduler pods)
-          </td>
-        </tr>
-        <tr>
-          <td><strong>helm</strong></td>
-          <td>
-            Uninstalling releases in protected namespaces
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h2>Protected Namespaces</h2>
-    <p>
-      Kopilot designates certain namespaces as "protected", preventing destructive operations
-      within them. The default protected namespaces are:
-    </p>
-    <ul>
-      <li><code>kube-system</code></li>
-      <li><code>kube-public</code></li>
-      <li><code>kube-node-lease</code></li>
+      <li><code>kubectl delete</code>, <code>drain</code>, <code>cordon</code>, <code>taint</code>, <code>evict</code>, <code>replace</code>, <code>patch</code>, <code>scale</code>, and <code>kubectl … --prune</code></li>
+      <li><code>helm uninstall</code>, <code>helm delete</code>, <code>helm rollback</code></li>
+      <li>Obfuscated kubectl/helm invocations — command substitution (<code>$(…)</code>, backticks), <code>eval</code>, <code>xargs kubectl</code>/<code>xargs helm</code> — which are gated because they cannot be safely pattern-checked</li>
+      <li>Destructive commands with <code>-A</code>/<code>--all-namespaces</code></li>
     </ul>
     <p>
-      You can customize this list via the <code>SAFETY_PROTECTED_NAMESPACES</code> environment variable:
-    </p>
-    <div class="code-block">
-      <div class="code-block__header"><span>.env</span><button class="code-block__copy">Copy</button></div>
-      <pre><span class="token-comment"># Add your critical namespaces</span>
-<span class="token-property">SAFETY_PROTECTED_NAMESPACES</span>=<span class="token-string">kube-system,kube-public,kube-node-lease,production,istio-system</span></pre>
-    </div>
-
-    <div class="callout callout--tip">
-      <div class="callout__title">Best practice</div>
-      <p>
-        Add all namespaces containing production workloads, infrastructure components
-        (e.g., <code>istio-system</code>, <code>monitoring</code>, <code>cert-manager</code>),
-        and any namespace where unintended modifications could cause an outage.
-      </p>
-    </div>
-
-    <h2>Rate Limiting</h2>
-    <p>
-      The executor implements per-thread token-bucket rate limiting to prevent runaway agents
-      from flooding the cluster with commands. This protects against:
+      Instead of running, the executor registers a pending approval request and
+      the agent reports the approval id in its answer. A human lists the queue
+      (<code>GET /approvals</code>) and decides
+      (<code>POST /approvals/{id}/approve</code> or <code>/deny</code>); an
+      optional <code>X-Kopilot-Operator</code> header records the decider.
+      Approvals:
     </p>
     <ul>
-      <li>Agent loops that repeatedly execute the same command</li>
-      <li>Excessive API calls to the Kubernetes control plane</li>
-      <li>Resource exhaustion from rapid command execution</li>
+      <li>apply to the <strong>exact</strong> command (whitespace-normalized),</li>
+      <li>are <strong>single-use</strong> — consumed on execution,</li>
+      <li><strong>expire after 10 minutes</strong>, and</li>
+      <li>are <strong>in-memory</strong> — per replica, not persisted across restarts.</li>
     </ul>
+
+    <h2 id="protected">Protected namespaces</h2>
     <p>
-      Rate limits are applied per task thread, so concurrent tasks each get their own bucket.
+      Destructive commands targeting <code>kube-system</code>,
+      <code>kube-public</code>, or <code>kube-node-lease</code> (configurable
+      via <code>SAFETY_PROTECTED_NAMESPACES</code>) are refused outright. They
+      never enter the approval queue — there is no override through the API.
     </p>
 
-    <h2>Concurrent Task Limits</h2>
+    <h2 id="blocked">Hard-blocked patterns</h2>
     <p>
-      The API enforces a maximum number of concurrent tasks (configurable via
-      <code>SAFETY_MAX_CONCURRENT_TASKS</code>, default: 5). When the limit is reached,
-      new task requests receive a <code>429 Too Many Requests</code> response.
-    </p>
-    <p>
-      This prevents resource exhaustion from too many simultaneous agent sessions, each
-      of which may be running multiple commands against the cluster.
+      Some commands are always refused, in any namespace, with no approval path:
+      <code>rm -rf /</code> variants, <code>dd of=/dev/…</code>,
+      <code>mkfs</code>, fork bombs, <code>shutdown</code>/<code>reboot</code>/<code>halt</code>,
+      and similar host-destructive patterns.
     </p>
 
-    <h2>Audit Logging</h2>
-    <p>
-      Every action taken by Kopilot is logged through the structured audit system
-      (<code>outputs/audit.py</code>) using <strong>structlog</strong>. Audit events include:
-    </p>
-
-    <table>
-      <thead>
-        <tr><th>Event</th><th>Data Captured</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Task submitted</td><td>Prompt, user, namespace, source (API/Slack/webhook/CRD)</td></tr>
-        <tr><td>Skill delegated</td><td>Source agent, target skill, prompt context</td></tr>
-        <tr><td>Command executed</td><td>Tool name, full command, execution time, exit code</td></tr>
-        <tr><td>Command blocked</td><td>Command, blocking reason, category</td></tr>
-        <tr><td>Rate limited</td><td>Thread ID, command, bucket state</td></tr>
-        <tr><td>Task completed</td><td>Task ID, duration, status, result summary</td></tr>
-      </tbody>
-    </table>
-
-    <h3>Log Format</h3>
-    <p>
-      By default, logs are structured JSON (<code>LOG_FORMAT=json</code>), ready for ingestion
-      into log aggregation systems:
-    </p>
-    <div class="code-block">
-      <div class="code-block__header"><span>Structured JSON Log</span></div>
-      <pre>{
-  <span class="token-property">"event"</span>: <span class="token-string">"command_executed"</span>,
-  <span class="token-property">"tool"</span>: <span class="token-string">"run_kubectl"</span>,
-  <span class="token-property">"command"</span>: <span class="token-string">"kubectl get pods -n payments"</span>,
-  <span class="token-property">"exit_code"</span>: <span class="token-number">0</span>,
-  <span class="token-property">"duration_ms"</span>: <span class="token-number">342</span>,
-  <span class="token-property">"task_id"</span>: <span class="token-string">"a1b2c3d4-..."</span>,
-  <span class="token-property">"user"</span>: <span class="token-string">"on-call-engineer"</span>,
-  <span class="token-property">"timestamp"</span>: <span class="token-string">"2025-01-15T10:30:42.123Z"</span>,
-  <span class="token-property">"level"</span>: <span class="token-string">"info"</span>
-}</pre>
-    </div>
-    <p>
-      For human-readable output during development, set <code>LOG_FORMAT=console</code>.
-    </p>
-
-    <h2>Prometheus Metrics</h2>
-    <p>
-      Safety-related metrics are exposed at <code>/metrics</code> for monitoring and alerting:
-    </p>
+    <h2 id="limits">Execution limits</h2>
     <ul>
-      <li><code>kopilot_commands_blocked</code> — Counter of blocked commands (by reason)</li>
-      <li><code>kopilot_rate_limit_hits</code> — Counter of rate limit rejections</li>
-      <li><code>kopilot_approval_required</code> — Counter of approval-flagged operations</li>
-      <li><code>kopilot_active_tasks</code> — Gauge of currently running tasks</li>
+      <li>Rate limit: 50 tool calls per 5 minutes per task.</li>
+      <li>Subprocess timeout: 90 seconds; processes are killed as a group.</li>
+      <li>Output caps: at most 2&nbsp;MB read from a process, at most 12,000 characters returned to the model.</li>
+      <li>Read-only commands are retried once on timeout; mutating commands are never auto-retried (a timed-out <code>kubectl apply</code> may have taken effect server-side).</li>
+      <li><code>read_resource</code> file reads are restricted to <code>SAFETY_READ_PATHS</code> (default <code>/etc/kubedevaiops</code>); URL and ConfigMap reads are validated.</li>
     </ul>
 
-    <div class="callout callout--info">
-      <div class="callout__title">Alerting recommendation</div>
-      <p>
-        Set up Prometheus alerts for spikes in <code>kopilot_commands_blocked</code> — this
-        could indicate an agent is attempting operations outside its expected scope, or a
-        misconfiguration in safety rules.
-      </p>
-    </div>
+    <h2 id="api-security">API security</h2>
+    <ul>
+      <li><strong>Bearer auth</strong> (<code>API_AUTH_TOKEN</code>) on task submission, history, metrics, and approvals. Unset means open dev mode — the server logs a warning.</li>
+      <li><strong>Webhook HMAC</strong>: <code>POST /webhook</code> requires an HMAC-SHA256 signature over the raw body (<code>X-Kopilot-Signature: sha256=&lt;hexdigest&gt;</code>) with the <code>API_WEBHOOK_SECRET</code> shared secret; the endpoint is disabled when the secret is unset.</li>
+      <li><strong>CORS off by default</strong>: <code>API_CORS_ORIGINS</code> is an explicit allowlist, empty by default.</li>
+      <li><strong>Slack allowlist</strong>: <code>SLACK_ALLOWED_USERS</code> restricts who can run tasks from Slack.</li>
+    </ul>
 
-    <h2>RBAC Recommendations</h2>
+    <h2 id="audit">Audit log</h2>
     <p>
-      The Kubernetes RBAC configuration for Kopilot's ServiceAccount is your most important
-      security control. Follow the principle of least privilege:
+      Every significant action is written as a structured JSON event: task
+      submitted, command executed, command blocked, approval requested, approval
+      approved/denied/consumed, webhook received. Ship stdout to your log
+      pipeline and you have a reviewable trail of everything the agent did and
+      who authorized it.
     </p>
 
-    <h3>Minimum Read Access</h3>
-    <div class="code-block">
-      <div class="code-block__header"><span>clusterrole-readonly.yaml</span><button class="code-block__copy">Copy</button></div>
-      <pre><span class="token-property">apiVersion</span>: <span class="token-string">rbac.authorization.k8s.io/v1</span>
-<span class="token-property">kind</span>: <span class="token-string">ClusterRole</span>
-<span class="token-property">metadata</span>:
-  <span class="token-property">name</span>: <span class="token-string">kopilot-readonly</span>
-<span class="token-property">rules</span>:
-  - <span class="token-property">apiGroups</span>: [<span class="token-string">""</span>]
-    <span class="token-property">resources</span>: [<span class="token-string">"pods"</span>, <span class="token-string">"services"</span>, <span class="token-string">"endpoints"</span>, <span class="token-string">"configmaps"</span>,
-               <span class="token-string">"events"</span>, <span class="token-string">"namespaces"</span>, <span class="token-string">"nodes"</span>,
-               <span class="token-string">"persistentvolumeclaims"</span>, <span class="token-string">"resourcequotas"</span>]
-    <span class="token-property">verbs</span>: [<span class="token-string">"get"</span>, <span class="token-string">"list"</span>, <span class="token-string">"watch"</span>]
-  - <span class="token-property">apiGroups</span>: [<span class="token-string">"apps"</span>]
-    <span class="token-property">resources</span>: [<span class="token-string">"deployments"</span>, <span class="token-string">"statefulsets"</span>, <span class="token-string">"daemonsets"</span>, <span class="token-string">"replicasets"</span>]
-    <span class="token-property">verbs</span>: [<span class="token-string">"get"</span>, <span class="token-string">"list"</span>, <span class="token-string">"watch"</span>]
-  - <span class="token-property">apiGroups</span>: [<span class="token-string">"networking.k8s.io"</span>]
-    <span class="token-property">resources</span>: [<span class="token-string">"ingresses"</span>, <span class="token-string">"networkpolicies"</span>]
-    <span class="token-property">verbs</span>: [<span class="token-string">"get"</span>, <span class="token-string">"list"</span>, <span class="token-string">"watch"</span>]
-  - <span class="token-property">apiGroups</span>: [<span class="token-string">"rbac.authorization.k8s.io"</span>]
-    <span class="token-property">resources</span>: [<span class="token-string">"roles"</span>, <span class="token-string">"rolebindings"</span>, <span class="token-string">"clusterroles"</span>, <span class="token-string">"clusterrolebindings"</span>]
-    <span class="token-property">verbs</span>: [<span class="token-string">"get"</span>, <span class="token-string">"list"</span>]
-  - <span class="token-property">apiGroups</span>: [<span class="token-string">"autoscaling"</span>]
-    <span class="token-property">resources</span>: [<span class="token-string">"horizontalpodautoscalers"</span>]
-    <span class="token-property">verbs</span>: [<span class="token-string">"get"</span>, <span class="token-string">"list"</span>]
-  - <span class="token-property">apiGroups</span>: [<span class="token-string">"metrics.k8s.io"</span>]
-    <span class="token-property">resources</span>: [<span class="token-string">"pods"</span>, <span class="token-string">"nodes"</span>]
-    <span class="token-property">verbs</span>: [<span class="token-string">"get"</span>, <span class="token-string">"list"</span>]</pre>
+    <h2 id="limitations">Honest limitations</h2>
+    <div class="warn">
+      <p>Read this section before granting the agent write access to anything.</p>
     </div>
+    <ul>
+      <li><strong>The gate is pattern-based.</strong> It is deliberately conservative — unparseable or indirect commands are treated as risky rather than decoded — but a regex layer can never be a complete security boundary. It is defense in depth.</li>
+      <li><strong>RBAC is the real boundary.</strong> Commands run under the pod's service account. Scope that service account to the least privilege your use case needs; see the <a href="/docs/deployment.html#rbac">RBAC notes</a>.</li>
+      <li><strong>Approvals are not durable.</strong> The queue is in-memory, single-replica, and cleared on restart.</li>
+      <li><strong>Conversation memory is not durable</strong> either — task history and agent state are process-local.</li>
+      <li><strong>The LLM can be wrong.</strong> The safety layer constrains what runs, not what the model concludes. Treat recommendations as informed drafts and review the evidence the agent cites.</li>
+    </ul>
 
-    <h3>Scoped Write Access</h3>
-    <p>
-      For namespaces where Kopilot should be able to modify resources, create namespace-scoped
-      RoleBindings:
-    </p>
-    <div class="code-block">
-      <div class="code-block__header"><span>role-write.yaml</span><button class="code-block__copy">Copy</button></div>
-      <pre><span class="token-property">apiVersion</span>: <span class="token-string">rbac.authorization.k8s.io/v1</span>
-<span class="token-property">kind</span>: <span class="token-string">Role</span>
-<span class="token-property">metadata</span>:
-  <span class="token-property">name</span>: <span class="token-string">kopilot-writer</span>
-  <span class="token-property">namespace</span>: <span class="token-string">staging</span>
-<span class="token-property">rules</span>:
-  - <span class="token-property">apiGroups</span>: [<span class="token-string">"apps"</span>]
-    <span class="token-property">resources</span>: [<span class="token-string">"deployments"</span>]
-    <span class="token-property">verbs</span>: [<span class="token-string">"get"</span>, <span class="token-string">"list"</span>, <span class="token-string">"patch"</span>, <span class="token-string">"update"</span>]
-  - <span class="token-property">apiGroups</span>: [<span class="token-string">"apps"</span>]
-    <span class="token-property">resources</span>: [<span class="token-string">"deployments/scale"</span>]
-    <span class="token-property">verbs</span>: [<span class="token-string">"patch"</span>, <span class="token-string">"update"</span>]</pre>
-    </div>
-
-    <h2>Security Best Practices</h2>
-    <ol>
-      <li><strong>Least privilege RBAC</strong> — Grant only the permissions Kopilot needs. Start with read-only and add write access per namespace as needed.</li>
-      <li><strong>Protect production namespaces</strong> — Add all production and infrastructure namespaces to <code>SAFETY_PROTECTED_NAMESPACES</code>.</li>
-      <li><strong>Use external secrets</strong> — Never store LLM API keys in ConfigMaps or environment variables visible in the cluster. Use Kubernetes Secrets, Vault, or your platform's secret manager.</li>
-      <li><strong>Monitor audit logs</strong> — Ingest Kopilot's structured logs into your SIEM/log aggregation platform and set up alerts for blocked commands and approval-required operations.</li>
-      <li><strong>Set resource limits</strong> — Configure <code>SAFETY_MAX_CONCURRENT_TASKS</code> to prevent resource exhaustion.</li>
-      <li><strong>Network isolation</strong> — If Kopilot doesn't need external network access, restrict it with NetworkPolicies. Only allow egress to the Kubernetes API server and your LLM provider's API.</li>
-      <li><strong>Regular updates</strong> — Keep Kopilot updated to receive the latest safety pattern definitions and security fixes.</li>
-    </ol>
   </main>
 </div>
 
-<script src="../assets/js/main.js"></script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Kopilot is an open-source project, released under the MIT License.</p>
+    <p><a href="https://github.com/kopilot-ai/kopilot">GitHub</a> · <a href="/docs/">Documentation</a> · <a href="https://github.com/kopilot-ai/kopilot/blob/main/LICENSE">License</a></p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
 </body>
 </html>

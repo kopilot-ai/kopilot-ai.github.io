@@ -1,208 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cost Optimization Use Cases — Kopilot</title>
-  <meta name="description" content="Proof-backed Kopilot cost optimization workflows for rightsizing, idle resources, orphaned PVCs, and approval-gated recommendations.">
-  <meta property="og:title" content="Cost Optimization Use Cases — Kopilot">
-  <meta property="og:description" content="Proof-backed Kopilot cost optimization workflows for rightsizing, idle resources, orphaned PVCs, and approval-gated recommendations.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cost optimization — Kopilot</title>
+  <meta name="description" content="Using Kopilot's cost-optimization skill: an illustrative session from prompt to evidence to recommendation, and what it refuses to do automatically.">
+  <link rel="canonical" href="https://kopilot-ai.github.io/docs/cost-optimization.html">
+  <meta property="og:title" content="Cost optimization — Kopilot">
+  <meta property="og:description" content="Using Kopilot's cost-optimization skill: an illustrative session from prompt to evidence to recommendation, and what it refuses to do automatically.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kopilot-ai.github.io/docs/cost-optimization.html">
-  <meta property="og:image" content="https://kopilot-ai.github.io/assets/og-cover.svg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cost Optimization Use Cases — Kopilot">
-  <meta name="twitter:description" content="Proof-backed Kopilot cost optimization workflows for rightsizing, idle resources, orphaned PVCs, and approval-gated recommendations.">
-  <meta name="twitter:image" content="https://kopilot-ai.github.io/assets/og-cover.svg">
-  <link rel="canonical" href="https://kopilot-ai.github.io/docs/cost-optimization.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⎈</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e6e4f'/%3E%3Cpath d='M10 7v18M22 8l-8.5 8L22 24' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
-<div class="grid-bg"></div>
-
-<nav class="nav">
-  <a href="../" class="nav__logo">
-    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#lg)" stroke-width="2.5"/><circle cx="16" cy="16" r="4" fill="url(#lg)"/><line x1="16" y1="2" x2="16" y2="10" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="22" x2="16" y2="30" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="16" x2="10" y2="16" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><line x1="22" y1="16" x2="30" y2="16" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
-    <span>Kopilot</span>
-  </a>
-  <div class="nav__links">
-    <a href="../#proof" class="nav__link">Proof</a>
-    <a href="./" class="nav__link nav__link--active">Docs</a>
-    <a href="../design-partner.html" class="nav__link">Design Partner</a>
-    <a href="https://github.com/kopilot-ai/kopilot" target="_blank" class="nav__cta">GitHub</a>
-  </div>
-  <button class="nav__mobile-toggle" aria-label="Menu" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-  </button>
-</nav>
-
-<div class="docs-layout">
-  <aside class="sidebar">
-    <div class="sidebar__group">
-      <div class="sidebar__heading">Getting Started</div>
-      <a href="./" class="sidebar__link">Overview</a>
-      <a href="getting-started.html" class="sidebar__link">Quick Start</a>
-      <a href="architecture.html" class="sidebar__link">Architecture</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#0e6e4f"/><path d="M10 7v18M22 8l-8.5 8L22 24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span>Kopilot</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+    <div class="nav-links" id="nav-menu">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/design-partner.html">Design partner</a>
+      <a href="https://github.com/kopilot-ai/kopilot">GitHub</a>
     </div>
-    <div class="sidebar__group">
-      <div class="sidebar__heading">Use Cases</div>
-      <a href="cost-optimization.html" class="sidebar__link sidebar__link--active">Cost Optimization</a>
+  </nav>
+</header>
+
+<div class="docs">
+  <aside class="sidebar" aria-label="Documentation">
+    <div class="sidebar-group">
+      <h2>Start</h2>
+      <ul>
+        <li><a href="/docs/">Overview</a></li>
+        <li><a href="/docs/quickstart.html">Quickstart</a></li>
+      </ul>
     </div>
-    <div class="sidebar__group">
-      <div class="sidebar__heading">Reference</div>
-      <a href="skills.html" class="sidebar__link">Skills</a>
-      <a href="api-reference.html" class="sidebar__link">API Reference</a>
-      <a href="configuration.html" class="sidebar__link">Configuration</a>
-      <a href="deployment.html" class="sidebar__link">Deployment</a>
-      <a href="security.html" class="sidebar__link">Security &amp; Safety</a>
+    <div class="sidebar-group">
+      <h2>Core</h2>
+      <ul>
+        <li><a href="/docs/concepts.html">Concepts</a></li>
+        <li><a href="/docs/skills.html">Skills</a></li>
+        <li><a href="/docs/security.html">Security &amp; safety</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="/docs/api.html">API &amp; CLI</a></li>
+        <li><a href="/docs/configuration.html">Configuration</a></li>
+        <li><a href="/docs/deployment.html">Deployment</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="/docs/cost-optimization.html" aria-current="page">Cost optimization</a></li>
+        <li><a href="/docs/interoperability.html">Interoperability</a></li>
+      </ul>
     </div>
   </aside>
 
-  <main class="docs-content">
-    <h1>Cost Optimization Use Cases</h1>
+  <main id="main" class="doc-main">
+    <h1>Cost optimization</h1>
     <p class="lead">
-      These examples show the kind of evidence-first cost reviews Kopilot is designed to handle.
-      Each one includes the prompt, the observed cluster evidence, the reasoning path, the
-      recommendation, and the safety boundary.
+      The <code>cost_optimization</code> skill turns "where is this cluster
+      wasting money?" into an evidence-gathering session: usage vs. requests,
+      idle workloads, orphaned storage — ending in recommendations, with any
+      destructive follow-up parked behind the approval gate.
     </p>
 
-    <div class="callout callout--info">
-      <div class="callout__title">Read this as proof, not magic</div>
+    <h2 id="session">An end-to-end session</h2>
+    <p class="transcript-label">Illustrative session — output shortened for readability</p>
+<pre class="transcript">$ kopilot ask "Review the staging namespace for cost savings"
+
+[cost_optimization] kubectl top pods -n staging
+NAME                        CPU(cores)   MEMORY(bytes)
+api-7d9c6bf4b6-l2xkw        19m          212Mi
+api-7d9c6bf4b6-tr8fz        23m          198Mi
+worker-5f6d8b79d-qv4tp      6m           88Mi
+reports-64d5c9b87-x8mzn     1m           38Mi
+
+[cost_optimization] kubectl get deploy -n staging \
+  -o custom-columns='NAME:.metadata.name,READY:.status.readyReplicas,DESIRED:.spec.replicas'
+NAME      READY    DESIRED
+api       2        2
+worker    1        1
+reports   &lt;none&gt;   1
+
+[cost_optimization] kubectl get pvc -n staging
+NAME           STATUS   VOLUME   CAPACITY   AGE
+reports-data   Bound    pv-101   50Gi       241d
+
+Findings
+- api requests 500m CPU / 1Gi per replica; sustained usage is ~20m /
+  ~210Mi. That is under 5% CPU utilization of the request.
+- reports has 0 ready replicas and a 50Gi PVC still bound. No pod
+  has mounted it recently.
+
+Recommendations
+1. api: lower the CPU request toward 100m and memory toward 384Mi,
+   monitor for CPU throttling, then adjust limits.
+2. reports: confirm with the owning team, then remove the deployment
+   and reclaim the PVC. Both actions are destructive:
+
+   kubectl delete deployment reports -n staging
+   -&gt; APPROVAL REQUIRED (high). Pending approval id 'e3a1f0b2c4d5'.
+   kubectl delete pvc reports-data -n staging
+   -&gt; APPROVAL REQUIRED (high). Pending approval id '9f4c21d807aa'.</pre>
+    <p>
+      The analysis and the recommendation happen autonomously; the two deletes
+      wait in the approval queue until a human decides. Denying them costs
+      nothing — the findings are already in the answer and the audit log.
+    </p>
+
+    <h2 id="patterns">Prompt patterns that work</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Goal</th><th>Prompt</th><th>What to expect</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Right-sizing</td>
+          <td><code>kopilot ask "Find over-provisioned deployments in staging and suggest safer requests"</code></td>
+          <td>Usage vs. requests comparison and concrete target values, with the caveats that matter (restarts, throttling history).</td>
+        </tr>
+        <tr>
+          <td>Idle review</td>
+          <td><code>kopilot ask "Which workloads in staging look idle enough to review?"</code></td>
+          <td>A review list — candidates ranked with evidence, not deletions.</td>
+        </tr>
+        <tr>
+          <td>Orphaned storage</td>
+          <td><code>kopilot ask "List PVCs not mounted by any running workload"</code></td>
+          <td>PVC status, age, and namespace context; cleanup queued behind approval if you ask for it.</td>
+        </tr>
+        <tr>
+          <td>Action plan</td>
+          <td><code>kopilot ask "Recommend the next three cost actions for staging, ordered by confidence and risk"</code></td>
+          <td>An ordered plan that separates safe changes from approval-gated ones.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="wont-do">What Kopilot will not do automatically</h2>
+    <ul>
+      <li>Delete PVCs or workloads because they merely look idle — low usage is evidence for review, not authorization to destroy.</li>
+      <li>Rewrite deployment resources without surfacing the evidence and the proposed target first. <code>kubectl patch</code> and <code>scale</code> are destructive-classified and approval-gated.</li>
+      <li>Touch protected namespaces destructively — those commands are refused, not queued.</li>
+      <li>Batch several risky actions into one opaque step; each destructive command gets its own approval id.</li>
+    </ul>
+
+    <div class="note">
       <p>
-        Kopilot still needs cluster access, metrics, and the right safety configuration. The point
-        of these examples is to show the investigation flow you should expect before trusting a recommendation.
+        Accurate right-sizing needs metrics: <code>kubectl top</code> requires
+        metrics-server (or equivalent) in the cluster. Without it, Kopilot can
+        still inspect requests, replicas, and object references, but usage-based
+        findings will be limited — and it should say so in its answer.
       </p>
     </div>
 
-    <h2>1. Rightsize An Over-Provisioned Worker</h2>
-    <div class="code-block">
-      <div class="code-block__header"><span>Prompt</span></div>
-      <pre>kopilot ask "Find over-provisioned deployments in staging and suggest safer CPU and memory requests"</pre>
-    </div>
-    <p><strong>Observed evidence</strong></p>
-    <ul>
-      <li>Average CPU usage stays far below the requested baseline over a sustained window.</li>
-      <li>Memory usage remains stable and far from the configured limit.</li>
-      <li>No recent restart or throttling evidence suggests that the low usage is misleading.</li>
-    </ul>
-    <p><strong>Reasoning path</strong></p>
-    <ol>
-      <li>Inspect live usage via metrics.</li>
-      <li>Compare against deployment requests and limits.</li>
-      <li>Check whether restarts or recent incidents would invalidate the recommendation.</li>
-    </ol>
-    <div class="callout callout--tip">
-      <div class="callout__title">Recommendation</div>
-      <p>Lower requests to a safer target band, then monitor for throttling before making the change permanent.</p>
-    </div>
-    <div class="callout callout--warn">
-      <div class="callout__title">Safety boundary</div>
-      <p>Kopilot should not rewrite deployment specs automatically. It can recommend the new target and ask for approval first.</p>
-    </div>
-
-    <h2>2. Review Idle Resources Before Cleanup</h2>
-    <div class="code-block">
-      <div class="code-block__header"><span>Prompt</span></div>
-      <pre>kopilot ask "Show me workloads in staging that look idle enough to review for cost savings"</pre>
-    </div>
-    <p><strong>Observed evidence</strong></p>
-    <ul>
-      <li>Pods show negligible sustained CPU and memory activity.</li>
-      <li>Services or ingresses tied to the workload have little or no traffic evidence.</li>
-      <li>The namespace context suggests non-production or review environments.</li>
-    </ul>
-    <p><strong>Reasoning path</strong></p>
-    <ol>
-      <li>Identify low-usage workloads.</li>
-      <li>Cross-check whether the objects appear to be staging, preview, or otherwise non-critical.</li>
-      <li>Present them as review candidates, not deletion candidates.</li>
-    </ol>
-    <div class="callout callout--tip">
-      <div class="callout__title">Recommendation</div>
-      <p>Create a review list ranked by probable savings and confidence, then let the operator decide what to disable or scale down.</p>
-    </div>
-    <div class="callout callout--warn">
-      <div class="callout__title">Safety boundary</div>
-      <p>Kopilot should never assume low traffic means safe deletion. Idle-looking resources still need human context and approval.</p>
-    </div>
-
-    <h2>3. Surface Orphaned PVCs</h2>
-    <div class="code-block">
-      <div class="code-block__header"><span>Prompt</span></div>
-      <pre>kopilot ask "List PVCs that are not attached to useful workloads and explain which ones deserve review first"</pre>
-    </div>
-    <p><strong>Observed evidence</strong></p>
-    <ul>
-      <li>PVCs are pending or unbound for long periods.</li>
-      <li>No running workloads currently mount the claim.</li>
-      <li>The storage object age and namespace suggest drift rather than an active restore or migration.</li>
-    </ul>
-    <p><strong>Reasoning path</strong></p>
-    <ol>
-      <li>List PVCs and their current status.</li>
-      <li>Check whether active pods reference them.</li>
-      <li>Rank review priority by age, namespace, and probable waste.</li>
-    </ol>
-    <div class="callout callout--tip">
-      <div class="callout__title">Recommendation</div>
-      <p>Group likely-orphaned PVCs into a cleanup review with namespace owners and expected storage impact.</p>
-    </div>
-    <div class="callout callout--warn">
-      <div class="callout__title">Safety boundary</div>
-      <p>Kopilot should not delete storage on its own. PVC cleanup is destructive and must stay approval-gated.</p>
-    </div>
-
-    <h2>4. Build A Staged Cost Action Plan</h2>
-    <div class="code-block">
-      <div class="code-block__header"><span>Prompt</span></div>
-      <pre>kopilot ask "Recommend the next three cost-saving actions for staging, ordered by confidence and risk"</pre>
-    </div>
-    <p><strong>Observed evidence</strong></p>
-    <ul>
-      <li>Rightsizing opportunities with clear headroom.</li>
-      <li>Idle or low-value workloads that deserve review.</li>
-      <li>Storage and namespace drift that likely costs money without delivering value.</li>
-    </ul>
-    <p><strong>Reasoning path</strong></p>
-    <ol>
-      <li>Separate low-risk recommendations from anything destructive.</li>
-      <li>Rank actions by likely savings and confidence.</li>
-      <li>Return an operator-readable action plan instead of a blob of raw metrics.</li>
-    </ol>
-    <div class="callout callout--tip">
-      <div class="callout__title">Recommendation</div>
-      <p>Start with the highest-confidence rightsizing change, then review idle workloads, then queue storage cleanup behind approval.</p>
-    </div>
-    <div class="callout callout--warn">
-      <div class="callout__title">Safety boundary</div>
-      <p>Kopilot should not silently combine recommendations into one mutating batch. Each risky action still needs explicit review.</p>
-    </div>
-
-    <h2>What Kopilot Will Not Do Automatically</h2>
-    <ul>
-      <li>Delete PVCs or workloads because they merely look idle.</li>
-      <li>Rewrite deployment requests without surfacing the evidence and proposed target first.</li>
-      <li>Ignore protected namespaces or bypass approval gates for convenience.</li>
-      <li>Hide the reasoning path behind vague summary language.</li>
-    </ul>
-
-    <div class="cta-banner" style="margin-top:56px;">
-      <h2 class="cta-banner__title">Ready to test this on your own cluster?</h2>
-      <p class="cta-banner__desc">
-        Start with the quick start, then review the safety model before moving into production-like environments.
-      </p>
-      <div class="cta-banner__actions">
-        <a href="getting-started.html" class="btn btn--primary" data-track="cta_cost_use_cases_quick_start" data-track-location="bottom_cta">Open Quick Start</a>
-        <a href="security.html" class="btn btn--secondary" data-track="cta_cost_use_cases_security" data-track-location="bottom_cta">Read Security &amp; Safety</a>
-      </div>
-    </div>
   </main>
 </div>
 
-<script src="../assets/js/main.js"></script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Kopilot is an open-source project, released under the MIT License.</p>
+    <p><a href="https://github.com/kopilot-ai/kopilot">GitHub</a> · <a href="/docs/">Documentation</a> · <a href="https://github.com/kopilot-ai/kopilot/blob/main/LICENSE">License</a></p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
 </body>
 </html>

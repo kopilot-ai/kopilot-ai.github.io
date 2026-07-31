@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quickstart — Kopilot</title>
+  <meta name="description" content="Install Kopilot from source, configure an LLM provider, run a first task, and try the human approval workflow.">
+  <link rel="canonical" href="https://kopilot-ai.github.io/docs/quickstart.html">
+  <meta property="og:title" content="Quickstart — Kopilot">
+  <meta property="og:description" content="Install Kopilot from source, configure an LLM provider, run a first task, and try the human approval workflow.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kopilot-ai.github.io/docs/quickstart.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e6e4f'/%3E%3Cpath d='M10 7v18M22 8l-8.5 8L22 24' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#0e6e4f"/><path d="M10 7v18M22 8l-8.5 8L22 24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span>Kopilot</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+    <div class="nav-links" id="nav-menu">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/design-partner.html">Design partner</a>
+      <a href="https://github.com/kopilot-ai/kopilot">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<div class="docs">
+  <aside class="sidebar" aria-label="Documentation">
+    <div class="sidebar-group">
+      <h2>Start</h2>
+      <ul>
+        <li><a href="/docs/">Overview</a></li>
+        <li><a href="/docs/quickstart.html" aria-current="page">Quickstart</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Core</h2>
+      <ul>
+        <li><a href="/docs/concepts.html">Concepts</a></li>
+        <li><a href="/docs/skills.html">Skills</a></li>
+        <li><a href="/docs/security.html">Security &amp; safety</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="/docs/api.html">API &amp; CLI</a></li>
+        <li><a href="/docs/configuration.html">Configuration</a></li>
+        <li><a href="/docs/deployment.html">Deployment</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="/docs/cost-optimization.html">Cost optimization</a></li>
+        <li><a href="/docs/interoperability.html">Interoperability</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main id="main" class="doc-main">
+    <h1>Quickstart</h1>
+    <p class="lead">
+      Install Kopilot from source, point it at an LLM provider, and run your
+      first task against a cluster you can safely experiment with.
+    </p>
+
+    <div class="note">
+      <p>
+        Naming, once and for all: the product is <strong>Kopilot</strong>; the
+        Python package and Kubernetes API group are named
+        <code>kubedevaiops</code>. After installation, both the
+        <code>kopilot</code> and <code>kubedevaiops</code> commands work and do
+        the same thing. This documentation uses <code>kopilot</code>.
+      </p>
+    </div>
+
+    <h2 id="prerequisites">Prerequisites</h2>
+    <ul>
+      <li>Python 3.11 or newer.</li>
+      <li><code>kubectl</code> configured against a cluster — a local kind or minikube cluster is ideal for a first run.</li>
+      <li>An LLM provider. The default configuration expects a local <a href="https://ollama.com">Ollama</a> server at <code>http://localhost:11434</code>; OpenAI, Azure OpenAI, Anthropic, and Gemini are supported via API keys.</li>
+      <li><code>helm</code>, if you want the agent to run Helm commands or you plan to deploy with the chart.</li>
+    </ul>
+
+    <h2 id="install">Install from source</h2>
+<pre><code>git clone https://github.com/kopilot-ai/kopilot
+cd kopilot
+pip install -e .</code></pre>
+    <p>
+      There is no PyPI release yet; installing from a clone is the supported
+      path today. Container images are published by CI to GHCR — see
+      <a href="/docs/deployment.html">Deployment</a>.
+    </p>
+
+    <h2 id="configure">Configure</h2>
+    <p>
+      Kopilot reads environment variables, optionally from a <code>.env</code>
+      file in the working directory. Start from the annotated example:
+    </p>
+<pre><code>cp .env.example .env</code></pre>
+    <p>A minimal <code>.env</code> for a local Ollama setup:</p>
+<pre><code>LLM_PROVIDER=ollama
+LLM_MODEL=gpt-oss:20b
+OLLAMA_BASE_URL=http://localhost:11434
+
+# Required outside local development. Without it the API is open
+# and the server logs a warning on startup.
+API_AUTH_TOKEN=change-me</code></pre>
+    <p>Or, to use a hosted provider instead:</p>
+<pre><code>LLM_PROVIDER=anthropic
+ANTHROPIC_API_KEY=sk-ant-...</code></pre>
+    <p>
+      The model is selected per provider (<code>ANTHROPIC_MODEL</code>,
+      <code>OPENAI_MODEL</code>, <code>GEMINI_MODEL</code>, …); for Ollama the
+      model comes from the generic <code>LLM_MODEL</code> variable. The full
+      list of variables and defaults is in
+      <a href="/docs/configuration.html">Configuration</a>.
+    </p>
+
+    <h2 id="first-task">Run a first task</h2>
+<pre><code>kopilot ask "Which pods in this cluster are not ready, and why?"</code></pre>
+    <p>
+      The supervisor routes the question to a skill sub-agent (here, most likely
+      troubleshooting), which runs read-only <code>kubectl</code> commands and
+      returns findings with evidence. Read-only investigation never requires
+      approval.
+    </p>
+
+    <h2 id="server">Run the server</h2>
+    <p>
+      <code>kopilot serve</code> starts the REST API together with the Kopf
+      operator, the Kubernetes event watcher, and the Slack bot (if configured):
+    </p>
+<pre><code>kopilot serve</code></pre>
+    <p>Then, from another terminal:</p>
+<pre><code>curl -s localhost:8080/health</code></pre>
+<pre><code>curl -s -X POST localhost:8080/tasks \
+  -H "Authorization: Bearer $API_AUTH_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"prompt": "Summarize resource usage in the default namespace"}'</code></pre>
+    <p>
+      The response contains <code>task_id</code>, <code>answer</code>,
+      <code>risk_level</code>, <code>elapsed_ms</code>, and
+      <code>attempts</code>.
+    </p>
+
+    <h2 id="approvals">Try the approval workflow</h2>
+    <p>
+      Ask for something destructive and Kopilot will refuse to execute it,
+      registering a pending approval instead and reporting the approval id in
+      its answer:
+    </p>
+<pre><code>curl -s -X POST localhost:8080/tasks \
+  -H "Authorization: Bearer $API_AUTH_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"prompt": "Delete the deployment named demo in the default namespace"}'</code></pre>
+    <p>List the pending queue and decide:</p>
+<pre><code>curl -s -H "Authorization: Bearer $API_AUTH_TOKEN" \
+  "localhost:8080/approvals?status=pending"</code></pre>
+<pre><code>curl -s -X POST "localhost:8080/approvals/&lt;approval-id&gt;/approve" \
+  -H "Authorization: Bearer $API_AUTH_TOKEN" \
+  -H "X-Kopilot-Operator: alice"</code></pre>
+    <p>
+      Approvals are single-use, apply to the exact command, and expire after
+      10 minutes. When the agent retries the command after approval, it
+      executes. The queue is in-memory: it does not survive a restart.
+    </p>
+
+    <h2 id="next">Next steps</h2>
+    <ul>
+      <li><a href="/docs/security.html">Security &amp; safety</a> — read this before pointing Kopilot at anything you care about.</li>
+      <li><a href="/docs/deployment.html">Deployment</a> — run it in-cluster with the Helm chart.</li>
+      <li><a href="/docs/skills.html">Skills</a> — add your own YAML-defined skills.</li>
+    </ul>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Kopilot is an open-source project, released under the MIT License.</p>
+    <p><a href="https://github.com/kopilot-ai/kopilot">GitHub</a> · <a href="/docs/">Documentation</a> · <a href="https://github.com/kopilot-ai/kopilot/blob/main/LICENSE">License</a></p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

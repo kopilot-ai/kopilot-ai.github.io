@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concepts — Kopilot</title>
+  <meta name="description" content="How Kopilot works: the supervisor agent, skills as sub-agents, the safety-checked executor, the Kopf operator, and the event watcher.">
+  <link rel="canonical" href="https://kopilot-ai.github.io/docs/concepts.html">
+  <meta property="og:title" content="Concepts — Kopilot">
+  <meta property="og:description" content="How Kopilot works: the supervisor agent, skills as sub-agents, the safety-checked executor, the Kopf operator, and the event watcher.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kopilot-ai.github.io/docs/concepts.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e6e4f'/%3E%3Cpath d='M10 7v18M22 8l-8.5 8L22 24' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#0e6e4f"/><path d="M10 7v18M22 8l-8.5 8L22 24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span>Kopilot</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+    <div class="nav-links" id="nav-menu">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/design-partner.html">Design partner</a>
+      <a href="https://github.com/kopilot-ai/kopilot">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<div class="docs">
+  <aside class="sidebar" aria-label="Documentation">
+    <div class="sidebar-group">
+      <h2>Start</h2>
+      <ul>
+        <li><a href="/docs/">Overview</a></li>
+        <li><a href="/docs/quickstart.html">Quickstart</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Core</h2>
+      <ul>
+        <li><a href="/docs/concepts.html" aria-current="page">Concepts</a></li>
+        <li><a href="/docs/skills.html">Skills</a></li>
+        <li><a href="/docs/security.html">Security &amp; safety</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="/docs/api.html">API &amp; CLI</a></li>
+        <li><a href="/docs/configuration.html">Configuration</a></li>
+        <li><a href="/docs/deployment.html">Deployment</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="/docs/cost-optimization.html">Cost optimization</a></li>
+        <li><a href="/docs/interoperability.html">Interoperability</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main id="main" class="doc-main">
+    <h1>Concepts</h1>
+    <p class="lead">
+      Kopilot is a LangChain/LangGraph multi-agent application wrapped in the
+      operational plumbing a cluster tool needs: a safety-checked executor, a
+      REST API, a Kubernetes operator, and an audit log.
+    </p>
+
+    <h2 id="architecture">The shape of the system</h2>
+    <ol>
+      <li>A request arrives — from the CLI, the REST API, Slack, a webhook, the Kubernetes event watcher, or an <code>AITask</code> resource.</li>
+      <li>The <strong>supervisor agent</strong> reads the request and delegates to one or more <strong>skill sub-agents</strong>.</li>
+      <li>Each sub-agent reasons and acts in a ReAct loop using four generic tools.</li>
+      <li>Every tool call passes through the <strong>executor middleware</strong>, which enforces safety rules before anything touches the cluster.</li>
+      <li>The supervisor synthesizes the results into one answer, optionally passing it through a <strong>reflection</strong> review first.</li>
+    </ol>
+
+    <h2 id="supervisor">Supervisor</h2>
+    <p>
+      The supervisor is itself an agent. Each loaded skill is wrapped as a
+      <code>delegate_to_&lt;skill&gt;</code> tool that the supervisor can call
+      with a detailed instruction; it can call several sub-agents for a request
+      that spans domains. As a fallback for simple queries, the supervisor also
+      has direct access to the same four executor tools the skills use.
+    </p>
+
+    <h2 id="skills">Skills as sub-agents</h2>
+    <p>
+      A skill is a YAML file: a name, a description, and a system prompt with
+      optional reference documentation. At startup each enabled skill is
+      compiled into its own ReAct agent. All skills share the same four tools:
+    </p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>run_kubectl</code></td><td>Runs a full kubectl command string against the cluster.</td></tr>
+        <tr><td><code>run_helm</code></td><td>Runs a full Helm command string.</td></tr>
+        <tr><td><code>run_shell</code></td><td>Runs a general diagnostic shell command (curl, dig, …).</td></tr>
+        <tr><td><code>read_resource</code></td><td>Reads a file (restricted to configured directories), a URL, or a ConfigMap via <code>configmap:&lt;name&gt;:&lt;namespace&gt;</code>.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>
+      Because the tools are generic, the difference between skills is knowledge
+      and focus, not capability — and the safety layer applies identically no
+      matter which skill is acting. See <a href="/docs/skills.html">Skills</a>
+      for the built-in set and custom skills.
+    </p>
+
+    <h2 id="executor">Executor middleware</h2>
+    <p>Every command goes through the same pipeline, in order:</p>
+    <ol>
+      <li><strong>Hard blocklist.</strong> Patterns like <code>rm -rf /</code>, <code>dd of=/dev/…</code>, <code>mkfs</code>, fork bombs, and <code>shutdown</code>/<code>reboot</code> are refused unconditionally.</li>
+      <li><strong>Rate limit.</strong> At most 50 tool calls per 5 minutes per task.</li>
+      <li><strong>Risk assessment.</strong> The command is classified as low, medium, high, or critical. Destructive kubectl/helm verbs, <code>--prune</code>, and obfuscated invocations (command substitution, backticks, <code>eval</code>, <code>xargs kubectl</code>) are flagged. Destructive commands on protected namespaces are refused outright; other destructive commands require approval. See <a href="/docs/security.html">Security &amp; safety</a>.</li>
+      <li><strong>Approval gate.</strong> An approval-required command is not executed; a pending approval request is registered and the agent reports its id. The command runs only after a human approves it, and only within the 10-minute approval window.</li>
+      <li><strong>Bounded execution.</strong> Subprocesses run with a 90-second timeout; at most 2&nbsp;MB is read from a process and at most 12,000 characters are returned to the model. Read-only commands are retried once after a timeout; mutating commands are never auto-retried, because a timed-out <code>kubectl apply</code> may already have taken effect server-side.</li>
+    </ol>
+    <p>
+      Every decision — executed, blocked, gated, approved, denied — is written to
+      the structured audit log (JSON via structlog).
+    </p>
+
+    <h2 id="reflection">Reflection</h2>
+    <p>
+      When a task is submitted with <code>reflect: true</code>, a second LLM pass
+      reviews the answer for completeness, accuracy, safety, and actionability.
+      If the review finds it lacking, the task is retried once with the feedback
+      appended to the prompt. Reflection is off by default.
+    </p>
+
+    <h2 id="operator">Operator and CRDs</h2>
+    <p>
+      A <a href="https://kopf.readthedocs.io">Kopf</a>-based operator watches
+      three CRDs in the <code>kubedevaiops.io/v1alpha1</code> API group:
+    </p>
+    <ul>
+      <li><code>AITask</code> — a task as a Kubernetes resource; create one and the agent picks it up.</li>
+      <li><code>AISkill</code> — skill definitions as cluster resources (the CRD is installed; loading skills from it is planned, not implemented yet).</li>
+      <li><code>AIPolicy</code> — policy definitions for the agent.</li>
+    </ul>
+<pre><code>apiVersion: kubedevaiops.io/v1alpha1
+kind: AITask
+metadata:
+  name: health-check
+  namespace: kubedevaiops
+spec:
+  prompt: "Perform a full cluster health check and report any issues"
+  priority: normal
+  channel: operator</code></pre>
+
+    <h2 id="events">Event watcher</h2>
+    <p>
+      With <code>kopilot serve</code>, a watcher observes Warning events across
+      all namespaces. When the same resource/reason combination occurs 3 times
+      within 5 minutes, it triggers an automatic investigation through the
+      supervisor — capped at 3 concurrent investigations. Investigations follow
+      the same safety rules as any other task; nothing destructive happens
+      without approval.
+    </p>
+
+    <h2 id="memory">Memory</h2>
+    <p>
+      Conversation state uses LangGraph's in-memory checkpointer: it is
+      process-local and lost on restart, by design. Durable, multi-replica
+      persistence would require wiring a different LangGraph checkpointer (for
+      example Postgres) into <code>get_checkpointer()</code>. The same
+      restart-loses-state caveat applies to the approval queue and task history.
+    </p>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Kopilot is an open-source project, released under the MIT License.</p>
+    <p><a href="https://github.com/kopilot-ai/kopilot">GitHub</a> · <a href="/docs/">Documentation</a> · <a href="https://github.com/kopilot-ai/kopilot/blob/main/LICENSE">License</a></p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
