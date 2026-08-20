@@ -2,110 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Documentation — Kopilot</title>
-  <meta name="description" content="Kopilot documentation: quickstart, architecture, skills, REST API and CLI reference, configuration, deployment, and the safety model.">
-  <link rel="canonical" href="https://kopilot-ai.github.io/docs/">
-  <meta property="og:title" content="Documentation — Kopilot">
-  <meta property="og:description" content="Kopilot documentation: quickstart, architecture, skills, REST API and CLI reference, configuration, deployment, and the safety model.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://kopilot-ai.github.io/docs/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='10.5' fill='%23175C43'/%3E%3Ccircle cx='24' cy='24' r='15.6' stroke='%23FAF8F1' stroke-width='2' stroke-dasharray='85.02 13' stroke-dashoffset='-77.02' stroke-linecap='round'/%3E%3Cg stroke='%23FAF8F1' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18.4 15.4v17.6'/%3E%3Cpath d='M34.1 14.4 21.3 24.2'/%3E%3Cpath d='M21.3 24.2 31.9 33'/%3E%3C/g%3E%3C/svg%3E">
-  <link rel="preload" href="/assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css">
+  <title>kopilot has moved</title>
+  <meta http-equiv="refresh" content="0; url=https://kopilot-rhajamors-projects.vercel.app/docs">
+  <link rel="canonical" href="https://kopilot-rhajamors-projects.vercel.app/docs">
+  <meta name="robots" content="noindex">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <nav class="nav wrap" aria-label="Main">
-    <a class="brand" href="/">
-      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none"><circle cx="24" cy="24" r="18.8" stroke="currentColor" stroke-width="2.35" stroke-dasharray="102.62 15.5" stroke-dashoffset="-93.64" stroke-linecap="round"/><g stroke="currentColor" stroke-width="4.15" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 13.2v21.6"/><path d="M35.6 11.9 20 24.2"/><path d="M20 24.2 32.9 35"/></g></svg>
-      <span>Kopilot</span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
-    <div class="nav-links" id="nav-menu">
-      <a href="/docs/" aria-current="page">Docs</a>
-      <a href="/docs/security.html">Safety model</a>
-      <a href="/design-partner.html">Design partner</a>
-      <a class="nav-cta" href="https://github.com/kopilot-ai/kopilot">GitHub</a>
-    </div>
-  </nav>
-</header>
-
-<div class="docs-layout wrap">
-  <nav class="docs-sidebar" aria-label="Documentation">
-    <div class="group">Start</div>
-      <a href="/docs/" aria-current="page">Overview</a>
-      <a href="/docs/quickstart.html">Quickstart</a>
-      
-    <div class="group">Core</div>
-      <a href="/docs/concepts.html">Concepts</a>
-      <a href="/docs/skills.html">Skills</a>
-      <a href="/docs/security.html">Security &amp; safety</a>
-      <a href="/docs/autonomy.html">Autonomy</a>
-      
-    <div class="group">Reference</div>
-      <a href="/docs/api.html">API &amp; CLI</a>
-      <a href="/docs/configuration.html">Configuration</a>
-      <a href="/docs/deployment.html">Deployment</a>
-      
-    <div class="group">Guides</div>
-      <a href="/docs/cost-optimization.html">Cost optimization</a>
-      <a href="/docs/interoperability.html">Interoperability</a>
-      
-  </nav>
-
-  <main id="main" class="docs-content">
-    <h1>Documentation</h1>
-    <p class="lead">
-      Kopilot is an approval-gated AI agent for Kubernetes operations. It is a
-      Python application built on LangChain and LangGraph: a supervisor agent
-      routes requests to skill-specific sub-agents, and every command those agents
-      want to run passes through a safety-checked executor.
-    </p>
-
-    <h2>Where to start</h2>
-    <ul>
-      <li><a href="/docs/quickstart.html">Quickstart</a> — install from source, configure a provider, run your first task.</li>
-      <li><a href="/docs/concepts.html">Concepts</a> — how the supervisor, skills, executor, and operator fit together.</li>
-      <li><a href="/docs/security.html">Security &amp; safety</a>
-      <a href="/docs/autonomy.html">Autonomy</a> — the approval workflow, what is blocked, and what the safety layer does <em>not</em> protect against.</li>
-    </ul>
-
-    <h2>Reference</h2>
-    <ul>
-      <li><a href="/docs/api.html">API &amp; CLI</a> — every REST endpoint, request/response shapes, and CLI commands.</li>
-      <li><a href="/docs/configuration.html">Configuration</a> — all environment variables with their defaults, generated from the settings classes in the source.</li>
-      <li><a href="/docs/deployment.html">Deployment</a> — Helm chart, container image, quickstart manifest, and RBAC notes.</li>
-      <li><a href="/docs/skills.html">Skills</a> — the six built-in skills and how to write your own in YAML.</li>
-    </ul>
-
-    <h2>Guides</h2>
-    <ul>
-      <li><a href="/docs/autonomy.html">Autonomy</a> — the dial: observe, copilot, autopilot; AIPolicy grants and the emergency brake.</li>
-      <li><a href="/docs/cost-optimization.html">Cost optimization</a> — an end-to-end illustrative session, and what Kopilot deliberately refuses to do automatically.</li>
-      <li><a href="/docs/interoperability.html">Interoperability</a> — MCP server, portable skill manifests, and the agent discovery manifest.</li>
-    </ul>
-
-    <div class="note">
-      <p>
-        Naming: the product is <strong>Kopilot</strong>; the Python package and
-        Kubernetes API group are named <code>kubedevaiops</code>. The
-        <code>kopilot</code> and <code>kubedevaiops</code> CLI commands are
-        equivalent.
-      </p>
-    </div>
-  </main>
-</div>
-
-<footer class="site-footer">
-  <div class="footer-inner wrap">
-    <p>Kopilot is an open-source project, released under the Apache-2.0 License.</p>
-    <p><a href="https://github.com/kopilot-ai/kopilot">GitHub</a> · <a href="/docs/">Documentation</a> · <a href="https://github.com/kopilot-ai/kopilot/blob/main/LICENSE">License</a></p>
-  </div>
-</footer>
-
-<script src="/assets/js/main.js"></script>
+  <p>The kopilot site moved. Continue to <a href="https://kopilot-rhajamors-projects.vercel.app/docs">the documentation</a>.</p>
 </body>
 </html>
