@@ -43,6 +43,7 @@
       <a href="/docs/concepts.html">Concepts</a>
       <a href="/docs/skills.html">Skills</a>
       <a href="/docs/security.html">Security &amp; safety</a>
+      <a href="/docs/autonomy.html">Autonomy</a>
       
     <div class="group">Reference</div>
       <a href="/docs/api.html">API &amp; CLI</a>
@@ -80,14 +81,28 @@
       <li><code>helm</code>, if you want the agent to run Helm commands or you plan to deploy with the chart.</li>
     </ul>
 
+    <h2 id="install-helm">Install on a cluster (one command)</h2>
+<pre><code>helm install kopilot oci://ghcr.io/kopilot-ai/charts/kubedevaiops \
+  --version 0.3.0 --namespace kopilot --create-namespace \
+  --set llm.provider=gemini \
+  --set gemini.apiKey=$GEMINI_API_KEY \
+  --set api.authToken=$(openssl rand -hex 16)</code></pre>
+    <p>
+      The chart ships the CRDs, RBAC, security contexts, and a volume for the
+      durable approval queue. Set <code>persistence.enabled=true</code> for a
+      PVC that survives pod rescheduling, and point <code>llm.provider</code>
+      at <code>ollama</code> for a fully self-hosted stack. Details in
+      <a href="/docs/deployment.html">Deployment</a>.
+    </p>
+
     <h2 id="install">Install from source</h2>
 <pre><code>git clone https://github.com/kopilot-ai/kopilot
 cd kopilot
 pip install -e .</code></pre>
     <p>
-      There is no PyPI release yet; installing from a clone is the supported
-      path today. Container images are published by CI to GHCR — see
-      <a href="/docs/deployment.html">Deployment</a>.
+      There is no PyPI release yet; the chart above or a clone are the
+      supported paths today. Container images are published by CI to GHCR for
+      amd64 and arm64.
     </p>
 
     <h2 id="configure">Configure</h2>
@@ -166,7 +181,8 @@ ANTHROPIC_API_KEY=sk-ant-...</code></pre>
 
     <h2 id="next">Next steps</h2>
     <ul>
-      <li><a href="/docs/security.html">Security &amp; safety</a> — read this before pointing Kopilot at anything you care about.</li>
+      <li><a href="/docs/security.html">Security &amp; safety</a>
+      <a href="/docs/autonomy.html">Autonomy</a> — read this before pointing Kopilot at anything you care about.</li>
       <li><a href="/docs/deployment.html">Deployment</a> — run it in-cluster with the Helm chart.</li>
       <li><a href="/docs/skills.html">Skills</a> — add your own YAML-defined skills.</li>
     </ul>
@@ -176,7 +192,7 @@ ANTHROPIC_API_KEY=sk-ant-...</code></pre>
 
 <footer class="site-footer">
   <div class="footer-inner wrap">
-    <p>Kopilot is an open-source project, released under the MIT License.</p>
+    <p>Kopilot is an open-source project, released under the Apache-2.0 License.</p>
     <p><a href="https://github.com/kopilot-ai/kopilot">GitHub</a> · <a href="/docs/">Documentation</a> · <a href="https://github.com/kopilot-ai/kopilot/blob/main/LICENSE">License</a></p>
   </div>
 </footer>

@@ -43,6 +43,7 @@
       <a href="/docs/concepts.html">Concepts</a>
       <a href="/docs/skills.html">Skills</a>
       <a href="/docs/security.html">Security &amp; safety</a>
+      <a href="/docs/autonomy.html">Autonomy</a>
       
     <div class="group">Reference</div>
       <a href="/docs/api.html">API &amp; CLI</a>
@@ -76,7 +77,9 @@ docker build -t kopilot:dev .</code></pre>
 
     <h2 id="helm">Helm chart</h2>
     <p>
-      The chart lives in the repository at <code>helm/kubedevaiops</code>. There
+      Since 0.3.0 the chart is published as an OCI artifact:
+      <code>helm install kopilot oci://ghcr.io/kopilot-ai/charts/kubedevaiops --version 0.3.0</code>.
+      It also lives in the repository at <code>helm/kubedevaiops</code>. There
       is no hosted chart repository — install from the local path:
     </p>
 <pre><code>helm install kopilot ./helm/kubedevaiops \
@@ -153,7 +156,7 @@ kubectl apply -f deploy/quickstart.yaml</code></pre>
 
 <footer class="site-footer">
   <div class="footer-inner wrap">
-    <p>Kopilot is an open-source project, released under the MIT License.</p>
+    <p>Kopilot is an open-source project, released under the Apache-2.0 License.</p>
     <p><a href="https://github.com/kopilot-ai/kopilot">GitHub</a> · <a href="/docs/">Documentation</a> · <a href="https://github.com/kopilot-ai/kopilot/blob/main/LICENSE">License</a></p>
   </div>
 </footer>

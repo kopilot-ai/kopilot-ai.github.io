@@ -43,6 +43,7 @@
       <a href="/docs/concepts.html" aria-current="page">Concepts</a>
       <a href="/docs/skills.html">Skills</a>
       <a href="/docs/security.html">Security &amp; safety</a>
+      <a href="/docs/autonomy.html">Autonomy</a>
       
     <div class="group">Reference</div>
       <a href="/docs/api.html">API &amp; CLI</a>
@@ -110,7 +111,8 @@
     <ol>
       <li><strong>Hard blocklist.</strong> Patterns like <code>rm -rf /</code>, <code>dd of=/dev/…</code>, <code>mkfs</code>, fork bombs, and <code>shutdown</code>/<code>reboot</code> are refused unconditionally.</li>
       <li><strong>Rate limit.</strong> At most 50 tool calls per 5 minutes per task.</li>
-      <li><strong>Risk assessment.</strong> The command is classified as low, medium, high, or critical. Destructive kubectl/helm verbs, <code>--prune</code>, and obfuscated invocations (command substitution, backticks, <code>eval</code>, <code>xargs kubectl</code>) are flagged. Destructive commands on protected namespaces are refused outright; other destructive commands require approval. See <a href="/docs/security.html">Security &amp; safety</a>.</li>
+      <li><strong>Risk assessment.</strong> The command is classified as low, medium, high, or critical. Destructive kubectl/helm verbs, <code>--prune</code>, and obfuscated invocations (command substitution, backticks, <code>eval</code>, <code>xargs kubectl</code>) are flagged. Destructive commands on protected namespaces are refused outright; other destructive commands require approval. See <a href="/docs/security.html">Security &amp; safety</a>
+      <a href="/docs/autonomy.html">Autonomy</a>.</li>
       <li><strong>Approval gate.</strong> An approval-required command is not executed; a pending approval request is registered and the agent reports its id. The command runs only after a human approves it, and only within the 10-minute approval window.</li>
       <li><strong>Bounded execution.</strong> Subprocesses run with a 90-second timeout; at most 2&nbsp;MB is read from a process and at most 12,000 characters are returned to the model. Read-only commands are retried once after a timeout; mutating commands are never auto-retried, because a timed-out <code>kubectl apply</code> may already have taken effect server-side.</li>
     </ol>
@@ -171,7 +173,7 @@ spec:
 
 <footer class="site-footer">
   <div class="footer-inner wrap">
-    <p>Kopilot is an open-source project, released under the MIT License.</p>
+    <p>Kopilot is an open-source project, released under the Apache-2.0 License.</p>
     <p><a href="https://github.com/kopilot-ai/kopilot">GitHub</a> · <a href="/docs/">Documentation</a> · <a href="https://github.com/kopilot-ai/kopilot/blob/main/LICENSE">License</a></p>
   </div>
 </footer>
