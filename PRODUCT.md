@@ -1,7 +1,7 @@
 # PRODUCT.md — Kopilot
 
 ## What it is
-Kopilot is an open-source (MIT), self-hosted AI agent for Kubernetes operations.
+Kopilot is an open-source (Apache-2.0), self-hosted platform pilot for Kubernetes.
 A LangGraph supervisor routes natural-language requests to six YAML-defined
 skill sub-agents (security, administration, networking, monitoring,
 troubleshooting, cost optimization) that investigate a cluster with real
@@ -14,8 +14,13 @@ helm uninstall/rollback…) are never executed — they create a pending approva
 request that a human reviews (`GET /approvals`) and approves or denies
 (`POST /approvals/{id}/approve|deny`). Approvals are single-use, expire in 10
 minutes, and every transition is written to a structured audit log. Protected
-namespaces (kube-system…) are refused outright. The one-line mechanism:
-**an AI SRE that investigates freely but asks a human before it acts.**
+namespaces (kube-system…) are refused outright. Since 0.3.0 the dial goes further: an
+AIPolicy with `autonomyLevel: 2` grants namespace-scoped autopilot (CRITICAL,
+opaque payloads, and shell stay gated; every act lands in the same ledger as
+`policy:<name>`), `autonomyLevel: 0` is a kubectl-applyable emergency brake,
+and approving a request executes the exact reviewed command. The one-line
+mechanism: **a platform pilot whose authority you delegate in writing,
+namespace by namespace.**
 
 ## Audience & scene
 Platform engineers, SREs, DevOps leads running multi-namespace clusters.
@@ -30,8 +35,8 @@ running anything.
 - REST API with bearer auth; HMAC-verified webhooks; Prometheus metrics (`kubedevaiops_*`); task history; Slack bot; Kopf operator with AITask/AISkill/AIPolicy CRDs; K8s Warning-event auto-investigation; MCP server (stdio/SSE/streamable-HTTP).
 - LLM providers: Ollama (default, self-hosted), OpenAI, Azure OpenAI, Anthropic, Gemini — one env var to switch.
 - 130+ unit tests incl. adversarial safety-bypass cases; CI on every push.
-- No customers, no testimonials, no benchmarks may be claimed. No pricing (free, open source).
-- Honest limits that must stay stated: approval queue is in-memory/single-replica; the pattern gate is defense-in-depth, RBAC is the real boundary; conversation memory is not durable.
+- No customers, no testimonials, no benchmarks may be claimed. No pricing (free, open source). CNCF Sandbox application is planned, not accepted; never imply membership.
+- Honest limits that must stay stated: single replica; approvals are durable only via APPROVALS_DB_PATH (chart default emptyDir, PVC opt-in); the pattern gate is defense-in-depth, RBAC is the real boundary; conversation memory is not durable; CRD-driven grants apply in serve mode.
 
 ## Brand commitments
 - Name: Kopilot (Python package `kubedevaiops` — the naming split is stated once in quickstart).
